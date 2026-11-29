@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0.0",
+  "standard_ref": "GB 15603-2022《危险化学品仓库储存通则》 & 高校实验室危废相容性管理规范",
+  "groups": [
+    {
+      "id": "EXP",
+      "name_zh": "爆炸品",
+      "name_en": "Explosives",
+      "ghs": "GHS01",
+      "default_rule": "MUST_ISOLATE_SPECIAL_VAULT"
+    },
+    {
+      "id": "FLAM_GAS",
+      "name_zh": "易燃气体",
+      "name_en": "Flammable Gases",
+      "ghs": "GHS02,GHS04",
+      "default_rule": "VENTILATED_EXPLOSION_PROOF_CABINET"
+    },
+    {
+      "id": "OX_GAS",
+      "name_zh": "助燃/氧化性气体",
+      "name_en": "Oxidizing Gases",
+      "ghs": "GHS03,GHS04",
+      "default_rule": "SEPARATE_FROM_FLAMMABLE"
+    },
+    {
+      "id": "FLAM_LIQ",
+      "name_zh": "易燃液体",
+      "name_en": "Flammable Liquids",
+      "ghs": "GHS02",
+      "default_rule": "YELLOW_FLAMMABLE_CABINET"
+    },
+    {
+      "id": "WATER_REACT",
+      "name_zh": "遇湿易燃物品",
+      "name_en": "Water-Reactive Substances",
+      "ghs": "GHS02",
+      "default_rule": "DRY_SEALED_ISOLATED_NO_WATER"
+    },
+    {
+      "id": "OXIDIZER",
+      "name_zh": "氧化剂与有机过氧化物",
+      "name_en": "Oxidizers & Organic Peroxides",
+      "ghs": "GHS03",
+      "default_rule": "INORGANIC_SEPARATE_FROM_ORGANIC"
+    },
+    {
+      "id": "HYPOCHLORITE",
+      "name_zh": "次氯酸盐强氧化消毒剂",
+      "name_en": "Hypochlorite Oxidizing Agents",
+      "ghs": "GHS05,GHS03,GHS09",
+      "default_rule": "COOL_DARK_AWAY_FROM_ACID_AMMONIA"
+    },
+    {
+      "id": "CORR_ACID_INORG",
+      "name_zh": "无机腐蚀性酸",
+      "name_en": "Inorganic Corrosive Acids",
+      "ghs": "GHS05",
+      "default_rule": "ACID_SECONDARY_CONTAINMENT_TRAY"
+    },
+    {
+      "id": "CORR_ACID_ORG",
+      "name_zh": "有机酸",
+      "name_en": "Organic Acids",
+      "ghs": "GHS05,GHS07",
+      "default_rule": "SEPARATE_FROM_STRONG_OXIDIZERS"
+    },
+    {
+      "id": "CORR_BASE",
+      "name_zh": "腐蚀性强碱与氨类",
+      "name_en": "Corrosive Bases & Ammonia",
+      "ghs": "GHS05",
+      "default_rule": "ALKALI_TRAY_AWAY_FROM_ACIDS"
+    },
+    {
+      "id": "CYANIDE",
+      "name_zh": "氰化物与剧毒盐",
+      "name_en": "Cyanides & Acute Toxins",
+      "ghs": "GHS06",
+      "default_rule": "DOUBLE_LOCK_DOUBLE_CUSTODY"
+    },
+    {
+      "id": "SULFIDE",
+      "name_zh": "硫化物",
+      "name_en": "Sulfides",
+      "ghs": "GHS06,GHS05",
+      "default_rule": "ISOLATE_FROM_ACIDS"
+    },
+    {
+      "id": "TOXIC_ORG",
+      "name_zh": "有毒有机溶剂/试剂",
+      "name_en": "Toxic Organic Chemicals",
+      "ghs": "GHS06,GHS08",
+      "default_rule": "VENTILATED_TOXIC_CABINET"
+    },
+    {
+      "id": "GENERAL_INORG",
+      "name_zh": "一般无机盐/低危介质",
+      "name_en": "General Inorganic Salts",
+      "ghs": "GHS07",
+      "default_rule": "STANDARD_SHELF_BUNDED"
+    }
+  ],
+  "group_conflicts": [
+    {
+      "group_a": "EXP",
+      "group_b": "*",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "爆炸品禁止与任何其他化学类别同库/同柜储存",
+      "regulation": "GB 15603-2022 §6.1 / §6.2 爆炸品必须单独专库隔离储存"
+    },
+    {
+      "group_a": "FLAM_GAS",
+      "group_b": "OX_GAS",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "易燃气体与助燃气体混放遇泄漏极易引发闪爆火灾",
+      "regulation": "GB 15603-2022 §6.3 气瓶库分类分区"
+    },
+    {
+      "group_a": "FLAM_GAS",
+      "group_b": "OXIDIZER",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "易燃气体遇强氧化剂可自燃或爆炸",
+      "regulation": "GB 15603-2022 附录 A 配存表"
+    },
+    {
+      "group_a": "FLAM_GAS",
+      "group_b": "CORR_ACID_INORG",
+      "severity": "DANGER",
+      "action": "DETACHED",
+      "hazard": "酸性气体腐蚀钢瓶阀件可能导致气体泄漏爆燃",
+      "regulation": "GB 15603-2022 附录 A"
+    },
+    {
+      "group_a": "FLAM_LIQ",
+      "group_b": "OXIDIZER",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "易燃有机液体与强氧化剂接触会剧烈放热、自燃甚至爆炸",
+      "regulation": "GB 15603-2022 附录 A（易燃液体与氧化剂严禁混存）"
+    },
+    {
+      "group_a": "FLAM_LIQ",
+      "group_b": "HYPOCHLORITE",
+      "severity": "DANGER",
+      "action": "PROHIBITED",
+      "hazard": "次氯酸盐强氧化剂与醇类/酮类有机溶剂接触可剧烈放热或生成有毒卤代物",
+      "regulation": "GB 15603-2022 附录 A & 实验废液相容表"
+    },
+    {
+      "group_a": "FLAM_LIQ",
+      "group_b": "OX_GAS",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "助燃气体显著降低易燃溶剂燃点并加剧爆燃风险",
+      "regulation": "GB 15603-2022 附录 A"
+    },
+    {
+      "group_a": "WATER_REACT",
+      "group_b": "CORR_ACID_INORG",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "遇湿易燃物接触水溶液或酸液迅速释出大量氢气并起火爆炸",
+      "regulation": "GB 15603-2022 §6.5 遇水放出易燃气体的物质严禁与酸碱水剂同存"
+    },
+    {
+      "group_a": "WATER_REACT",
+      "group_b": "CORR_ACID_ORG",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "遇湿易燃金属/氢化物遇有机酸产生可燃气体并放热引燃",
+      "regulation": "GB 15603-2022 §6.5"
+    },
+    {
+      "group_a": "WATER_REACT",
+      "group_b": "CORR_BASE",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "碱液含水且放热，遇湿易燃物将引发氢爆",
+      "regulation": "GB 15603-2022 §6.5"
+    },
+    {
+      "group_a": "WATER_REACT",
+      "group_b": "OXIDIZER",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "还原性遇湿易燃物与氧化剂摩擦或泄漏直接发生剧烈爆炸",
+      "regulation": "GB 15603-2022 附录 A"
+    },
+    {
+      "group_a": "WATER_REACT",
+      "group_b": "HYPOCHLORITE",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "次氯酸盐水溶液可引发遇湿易燃物瞬间燃爆",
+      "regulation": "GB 15603-2022 附录 A"
+    },
+    {
+      "group_a": "OXIDIZER",
+      "group_b": "CORR_ACID_ORG",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "有机酸作为还原性有机物遇强氧化剂可能引发剧烈氧化放热与火灾",
+      "regulation": "GB 15603-2022 附录 A（氧化剂禁止与可燃有机物/有机酸混存）"
+    },
+    {
+      "group_a": "OXIDIZER",
+      "group_b": "TOXIC_ORG",
+      "severity": "DANGER",
+      "action": "PROHIBITED",
+      "hazard": "强氧化剂与有机毒物/溶剂反应释放毒气或引燃",
+      "regulation": "GB 15603-2022 附录 A"
+    },
+    {
+      "group_a": "CORR_ACID_INORG",
+      "group_b": "CORR_BASE",
+      "severity": "DANGER",
+      "action": "PROHIBITED",
+      "hazard": "强酸与强碱同盘/同格存放一旦泼洒或漏液发生剧烈中和放热、沸腾飞溅",
+      "regulation": "GB 15603-2022 §6.7 酸碱应分柜或物理防泄漏隔离存放"
+    },
+    {
+      "group_a": "CORR_ACID_ORG",
+      "group_b": "CORR_BASE",
+      "severity": "DANGER",
+      "action": "PROHIBITED",
+      "hazard": "有机酸与强碱不可放于同一防泄漏托盘，防中和放热及气体挥发",
+      "regulation": "GB 15603-2022 §6.7"
+    },
+    {
+      "group_a": "CORR_ACID_INORG",
+      "group_b": "HYPOCHLORITE",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "无机酸与次氯酸盐接触瞬间反应生成大量剧毒氯气(Cl₂)，可致急性肺水肿窒息死亡",
+      "regulation": "危化品储存配存禁忌 & 应急管理高危警示（84+洁厕灵致命反应）"
+    },
+    {
+      "group_a": "CORR_ACID_ORG",
+      "group_b": "HYPOCHLORITE",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "有机酸(如草酸/乙酸)与次氯酸盐反应释放有毒氯气(Cl₂)",
+      "regulation": "实验废液及消毒剂储存禁忌"
+    },
+    {
+      "group_a": "CORR_BASE",
+      "group_b": "HYPOCHLORITE",
+      "severity": "WARNING",
+      "action": "CUT_OFF",
+      "hazard": "碱液本身尚可稳定次氯酸钠，但若为氨水/胺类(含NH₃/NH₄⁺)会生成剧毒氯胺(NH₂Cl)及肼气体！建议严禁与含氨碱同放",
+      "regulation": "化学品配存禁忌规范（需精准检查是否含氨碱）"
+    },
+    {
+      "group_a": "CORR_ACID_INORG",
+      "group_b": "CYANIDE",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "任何酸与氰化物接触即产生极剧毒氰化氢(HCN)气体，致死剂量极低！",
+      "regulation": "GB 15603-2022 §6.6 剧毒品双人双锁专库存放，严禁近酸"
+    },
+    {
+      "group_a": "CORR_ACID_ORG",
+      "group_b": "CYANIDE",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "弱酸/有机酸同样可与氰化物反应释放剧毒氰化氢(HCN)气体",
+      "regulation": "GB 15603-2022 §6.6"
+    },
+    {
+      "group_a": "CORR_ACID_INORG",
+      "group_b": "SULFIDE",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "酸与硫化物反应瞬间释放剧毒易燃硫化氢(H₂S)气体",
+      "regulation": "GB 15603-2022 附录 A"
+    },
+    {
+      "group_a": "CORR_ACID_ORG",
+      "group_b": "SULFIDE",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "hazard": "有机酸与硫化物反应释放剧毒硫化氢(H₂S)气体",
+      "regulation": "GB 15603-2022 附录 A"
+    },
+    {
+      "group_a": "CORR_ACID_INORG",
+      "group_b": "TOXIC_ORG",
+      "severity": "WARNING",
+      "action": "CUT_OFF",
+      "hazard": "强酸(尤其硝酸/发烟硫酸)会与某些有毒有机溶剂剧烈反应放热，应分隔储柜",
+      "regulation": "GB 15603-2022 §6.7"
+    }
+  ],
+  "specific_pair_rules": [
+    {
+      "cas_a": "7681-52-9",
+      "cas_b": "7647-01-0",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "Cl₂ 剧毒氯气 + 放热喷溅",
+      "explanation": "次氯酸钠(84消毒液/漂白水) 与 盐酸(洁厕灵/浓盐酸) 混合发生 NaClO + 2HCl → NaCl + H₂O + Cl₂↑，产生高浓度剧毒黄绿色氯气，导致严重呼吸道灼伤甚至死亡。",
+      "regulation": "GB 15603-2022 & 应急管理部居家/实验室防毒警示"
+    },
+    {
+      "cas_a": "7681-52-9",
+      "cas_b": "1336-21-6",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "NH₂Cl 氯胺毒气 / N₂H₄ 联氨",
+      "explanation": "次氯酸钠 与 氨水/含氨清洗剂 反应产生强烈刺激性与毒性的氯胺蒸气，严重损伤肺泡与眼角膜。",
+      "regulation": "实验与仓储安全配存规范"
+    },
+    {
+      "cas_a": "7681-52-9",
+      "cas_b": "7722-84-1",
+      "severity": "DANGER",
+      "action": "PROHIBITED",
+      "reaction_product": "O₂ 剧烈放氧喷溅 + Cl₂ 逸出",
+      "explanation": "次氯酸钠与过氧化氢(双氧水)发生剧烈氧化还原反应释放大量氧气并放热喷溅容器，可导致爆瓶伤人。",
+      "regulation": "过氧化物与含氯氧化剂禁忌规范"
+    },
+    {
+      "cas_a": "7697-37-2",
+      "cas_b": "67-64-1",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "强烈放热爆沸、NO₂ 毒烟与废液桶爆炸",
+      "explanation": "高校与科研院所头号废液炸桶诱因！浓/稀硝酸(强氧化酸)与丙酮混合经短潜伏期后剧烈氧化放热并生成大量气体，极易冲爆密闭废液桶。",
+      "regulation": "《实验废液相容表》特级禁忌（氧化性酸严禁混入有机溶剂废液）"
+    },
+    {
+      "cas_a": "7697-37-2",
+      "cas_b": "64-17-5",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "剧烈放热产气、雷酸乙酯/NOx 冲料爆炸",
+      "explanation": "硝酸与乙醇同盘混放或倒入同一废液桶会引发失控剧烈放热反应导致玻璃炸裂、有毒二氧化氮(NO₂)弥漫。",
+      "regulation": "《实验废液相容表》特级禁忌"
+    },
+    {
+      "cas_a": "7722-84-1",
+      "cas_b": "67-64-1",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "高感度有机过氧化物(过氧化丙酮类爆炸隐患)",
+      "explanation": "过氧化氢与丙酮共存(尤其微量酸污染时)可形成极不稳定的过氧化丙酮结晶，摩擦或受热即剧烈爆炸。",
+      "regulation": "GB 15603-2022 & 有机过氧化物生成风险控制"
+    },
+    {
+      "cas_a": "7722-64-7",
+      "cas_b": "7664-93-9",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "七氧化二锰 (Mn₂O₇) —— 剧烈撞击/遇有机物即爆炸",
+      "explanation": "高锰酸钾接触浓硫酸立即生成极具爆炸性的油状物七氧化二锰，遇任何微量酒精/纸张即爆燃。",
+      "regulation": "GB 15603-2022 氧化剂与强酸隔离条款"
+    },
+    {
+      "cas_a": "7722-64-7",
+      "cas_b": "56-81-5",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "自燃着火",
+      "explanation": "高锰酸钾粉末与甘油(丙三醇)接触十几秒内即剧烈氧化自燃起火。",
+      "regulation": "强氧化剂与还原性有机物禁忌"
+    },
+    {
+      "cas_a": "7664-93-9",
+      "cas_b": "1310-73-2",
+      "severity": "DANGER",
+      "action": "PROHIBITED",
+      "reaction_product": "剧烈酸碱中和放热喷溅",
+      "explanation": "浓硫酸与氢氧化钠(烧碱/管道疏通剂)一旦容器破裂接触，释放巨大中和热导致强腐蚀液四溅。",
+      "regulation": "GB 15603-2022 §6.7 酸碱物理隔离"
+    },
+    {
+      "cas_a": "7697-37-2",
+      "cas_b": "1310-73-2",
+      "severity": "DANGER",
+      "action": "PROHIBITED",
+      "reaction_product": "剧烈放热与有害氮氧化物烟雾",
+      "explanation": "硝酸兼具强氧化与强酸性，严禁与强碱共存同一防泄漏托盘。",
+      "regulation": "GB 15603-2022 §6.7"
+    },
+    {
+      "cas_a": "7681-52-9",
+      "cas_b": "144-62-7",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "Cl₂ 剧毒氯气 + CO₂ 增压",
+      "explanation": "五金/保洁常用除锈草酸与84消毒液同盘漏液混合即产生高危氯气毒气。",
+      "regulation": "常见保洁/工程除锈剂混放致命禁忌"
+    },
+    {
+      "cas_a": "7664-39-3",
+      "cas_b": "1310-73-2",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "放热飞溅 + 剧毒氟化氢透皮吸收骨坏死风险",
+      "explanation": "氢氟酸(磨砂/除锈剂高危成分)泄漏接触强碱剧烈放热汽化，氟离子穿透皮肤可致致命低钙血症。",
+      "regulation": "高危特管腐蚀剂隔离与专用聚四氟/HDPE容器储存规定"
+    },
+    {
+      "cas_a": "7440-23-5",
+      "cas_b": "64-17-5",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "H₂ 氢气释放并可燃着火",
+      "explanation": "金属钠与醇类迅速反应生成可燃氢气及放热，含水乙醇可引爆。",
+      "regulation": "GB 15603-2022 §6.5"
+    },
+    {
+      "cas_a": "67-64-1",
+      "cas_b": "67-66-3",
+      "severity": "DANGER",
+      "action": "PROHIBITED",
+      "reaction_product": "碱性微量杂质下生成二氯乙炔等热冲击产物",
+      "explanation": "实验废液规范中：含氯有机废液(氯仿)与强酮类(丙酮)+碱性环境极易剧烈放热，必须分桶收存（含卤素废液桶 vs 非卤素有机废液桶）。",
+      "regulation": "高校《实验室危险废物分类收集相容表》"
+    }
+  ],
+  "container_visual_rules": [
+    {
+      "id": "WASTE_OVERFILL_80",
+      "label": "废液桶液位超过 80% 安全红线",
+      "severity": "DANGER",
+      "regulation": "《实验室安全管理制度》：废液占容器总容量 80% 为宜，严禁装满，须拧紧盖子留出热膨胀与气体缓冲空间"
+    },
+    {
+      "id": "MISSING_GHS_OR_CHINESE_LABEL",
+      "label": "无标签 / 缺 GHS 象形图 / 无合规危废标签",
+      "severity": "DANGER",
+      "regulation": "《危险化学品安全法》“一书一签”及危险废物标识强制要求"
+    },
+    {
+      "id": "OPEN_CAP_OR_CORRODED_LABEL",
+      "label": "瓶盖未拧紧 / 标签腐蚀模糊无法确认物质",
+      "severity": "DANGER",
+      "regulation": "GB 15603-2022 & Fail-Closed 安全原则：无法确定物质的容器禁止留置于混存区"
+    }
+  ]
+}
