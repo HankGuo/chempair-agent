@@ -1,0 +1,3 @@
+-keep class com.chempair.agent.ml.NativeLlamaBridge { *; }
+-keep class com.chempair.agent.ml.QnnVitStub { *; }
+-dontwarn ai.onnxruntime.**

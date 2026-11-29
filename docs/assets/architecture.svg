@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="PingFang SC, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d1a"/>
+      <stop offset="100%" stop-color="#0d182d"/>
+    </linearGradient>
+    <linearGradient id="cyanBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c243c"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrowWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)" rx="18"/>
+  <g stroke="rgba(56,189,248,0.08)" stroke-width="1">
+    <path d="M0 120 H1280 M0 240 H1280 M0 360 H1280 M0 480 H1280 M0 600 H1280"/>
+    <path d="M160 0 V720 M320 0 V720 M480 0 V720 M640 0 V720 M800 0 V720 M960 0 V720 M1120 0 V720"/>
+  </g>
+
+  <text x="52" y="54" fill="#f8fafc" font-size="26" font-weight="800">ChemPair Agent · 相容哨兵 — 纯端侧神经-符号安全架构链路</text>
+  <text x="52" y="82" fill="#22d3ee" font-size="14" font-family="SF Mono, Menlo, monospace">TARGET: HUAWEI P30 PRO (KIRIN 980 ARM64) | ZERO CLOUD | SINGLE-ACTIVE-MODEL SWAP (~2.03 GB RSS)</text>
+
+  <!-- Node 1: CameraX + Optics Gate -->
+  <rect x="52" y="130" width="230" height="125" rx="14" fill="url(#cyanBox)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="72" y="160" fill="#67e8f9" font-size="13" font-weight="700">1. SENSOR &amp; OPTICS</text>
+  <text x="72" y="188" fill="#f8fafc" font-size="18" font-weight="800">CameraX + 补光灯</text>
+  <text x="72" y="214" fill="#94a3b8" font-size="13">ImageQualityGate (&lt;15ms)</text>
+  <text x="72" y="236" fill="#94a3b8" font-size="12">Laplacian var &lt; 42.0 拦截</text>
+
+  <!-- Node 2: Native Macro Tool -->
+  <rect x="52" y="340" width="230" height="135" rx="14" fill="#291d0e" stroke="#fbbf24" stroke-width="2"/>
+  <text x="72" y="370" fill="#fde68a" font-size="13" font-weight="700">AGENT TOOL INVOCATION</text>
+  <text x="72" y="398" fill="#f8fafc" font-size="17" font-weight="800">P30 原生 2.5cm 微距</text>
+  <text x="72" y="424" fill="#fcd34d" font-size="12.5">ACTION_IMAGE_CAPTURE</text>
+  <text x="72" y="448" fill="#cbd5e1" font-size="12">绕开第三方 HAL 镜头限制</text>
+
+  <!-- Node 3: MiniCPM-V 4.7 1B -->
+  <rect x="360" y="130" width="275" height="145" rx="14" fill="url(#cyanBox)" stroke="#3b82f6" stroke-width="2.2"/>
+  <text x="380" y="160" fill="#93c5fd" font-size="13" font-weight="700">2. OPENBMB VLM ENGINE</text>
+  <text x="380" y="190" fill="#f8fafc" font-size="20" font-weight="800">MiniCPM-V 4.7 1B</text>
+  <text x="380" y="218" fill="#cbd5e1" font-size="13">Q4_K_M + mmproj-f16 (471)</text>
+  <text x="380" y="240" fill="#94a3b8" font-size="12.5">GGML_NATIVE=OFF · CPU ARM64</text>
+  <text x="380" y="260" fill="#67e8f9" font-size="12">提取瓶签 / CAS / 液位 / 未盖帽</text>
+
+  <!-- Node 4: Fail-Closed CAS Validator -->
+  <rect x="360" y="340" width="275" height="135" rx="14" fill="#261420" stroke="#f87171" stroke-width="2"/>
+  <text x="380" y="370" fill="#fca5a5" font-size="13" font-weight="700">3. FAIL-CLOSED GATEKEEPER</text>
+  <text x="380" y="398" fill="#f8fafc" font-size="18" font-weight="800">ACS CAS 数学校验位</text>
+  <text x="380" y="424" fill="#fca5a5" font-size="12.5">误读 7467-01-0 → 模10拦截</text>
+  <text x="380" y="448" fill="#cbd5e1" font-size="12">强制拒绝盲猜 · 回流微距复拍</text>
+
+  <!-- Node 5: MiniCPM-OCR 1.0 + ONNX -->
+  <rect x="360" y="535" width="275" height="135" rx="14" fill="url(#cyanBox)" stroke="#06b6d4" stroke-width="2"/>
+  <text x="380" y="565" fill="#67e8f9" font-size="13" font-weight="700">HOT-SWAP SDS COMPILER</text>
+  <text x="380" y="594" fill="#f8fafc" font-size="18" font-weight="800">MiniCPM-OCR 1.0</text>
+  <text x="380" y="618" fill="#cbd5e1" font-size="12.5">PP-DocLayoutV3 (ONNX XNNPACK)</text>
+  <text x="380" y="642" fill="#94a3b8" font-size="12">卸载 V4.7 后加载 · 编译第10部分</text>
+
+  <!-- Node 6: Neuro-Symbolic SQLite Rules Graph -->
+  <rect x="720" y="130" width="265" height="235" rx="14" fill="#0f1e36" stroke="#22d3ee" stroke-width="2.2"/>
+  <text x="740" y="160" fill="#67e8f9" font-size="13" font-weight="700">4. SYMBOLIC GRAPH ENGINE</text>
+  <text x="740" y="190" fill="#f8fafc" font-size="19" font-weight="800">GB 15603 + GHS 裁决</text>
+  <text x="740" y="220" fill="#cbd5e1" font-size="13">• C(N,2) 跨类组 &amp; CAS 反应对</text>
+  <text x="740" y="244" fill="#cbd5e1" font-size="13">• 42 危化品 / 352 别名 / 304 GHS</text>
+  <text x="740" y="268" fill="#cbd5e1" font-size="13">• 废液桶内混合自反应 + 80% 液位</text>
+  <text x="740" y="292" fill="#cbd5e1" font-size="13">• 2026《危险化学品安全法》红线</text>
+  <text x="740" y="324" fill="#22d3ee" font-size="12.5" font-weight="700">chempair_rules.db (SQLite)</text>
+
+  <!-- Node 7: Remediation Loop & SHA-256 PDF Seal -->
+  <rect x="1040" y="130" width="190" height="145" rx="14" fill="#2d1218" stroke="#ef4444" stroke-width="2"/>
+  <text x="1058" y="162" fill="#fca5a5" font-size="13" font-weight="700">FATAL / DANGER</text>
+  <text x="1058" y="190" fill="#f8fafc" font-size="17" font-weight="800">红牌阻断整改</text>
+  <text x="1058" y="216" fill="#fecaca" font-size="12">例: 84 + 盐酸 → Cl₂</text>
+  <text x="1058" y="242" fill="#94a3b8" font-size="12">需隔离复拍才放行</text>
+
+  <rect x="720" y="445" width="510" height="225" rx="14" fill="#09241a" stroke="#22c55e" stroke-width="2.2"/>
+  <text x="745" y="478" fill="#86efac" font-size="13" font-weight="700">5. CLOSED-LOOP TAMPER-EVIDENT AUDIT TRAIL</text>
+  <text x="745" y="510" fill="#f8fafc" font-size="20" font-weight="800">SHA-256 防篡改证据链 × 离线合规 PDF 封条</text>
+  <text x="745" y="544" fill="#cbd5e1" font-size="13.5">prevHash → stepIndex + imageSha256 + decisionJson → entryHash</text>
+  <text x="745" y="574" fill="#4ade80" font-size="13.5" font-weight="700">AgentPhase.PASS_SEALABLE → Android Native PdfDocument 渲染交付</text>
+  <rect x="745" y="596" width="460" height="46" rx="8" fill="rgba(22,163,74,0.16)" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="765" y="624" fill="#dcfce7" font-size="13" font-family="SF Mono, Menlo, monospace">libchempair_native.so + Android APK (100% 离线真机运行)</text>
+
+  <!-- Connectors -->
+  <path d="M 282 195 L 352 195" fill="none" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <path d="M 167 255 L 167 332" fill="none" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arrowWarn)"/>
+  <path d="M 360 407 L 290 407" fill="none" stroke="#f87171" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <path d="M 225 340 L 352 245" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowWarn)"/>
+  <path d="M 498 275 L 498 332" fill="none" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <path d="M 635 395 L 675 395 L 675 245 L 712 245" fill="none" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <path d="M 635 602 L 690 602 L 690 315 L 712 315" fill="none" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+  <path d="M 985 200 L 1032 200" fill="none" stroke="#f87171" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <path d="M 852 365 L 852 437" fill="none" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <path d="M 1135 275 L 1135 437" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowGreen)"/>
+</svg>

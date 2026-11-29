@@ -1,0 +1,23 @@
+# Build artifacts & IDE caches
+.DS_Store
+*.iml
+.idea/
+__pycache__/
+*.pyc
+
+# Android / Gradle build outputs
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/app/.cxx/
+*.apk
+*.ap_
+*.aab
+*.dex
+
+# Heavy third-party submodules & local GGUF model weights (fetched via scripts/)
+thirdparty/
+*.gguf
+*.onnx
+models/

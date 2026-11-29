@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChemPair Agent · 相容哨兵</string>
+    <string name="app_subtitle">纯端侧 · 零联网 · 危化品混放阻断与 SDS 编译助手</string>
+    <string name="action_start_inspection">现场巡检与混放阻断</string>
+    <string name="action_scan_sds">SDS 第10部分离线编译</string>
+    <string name="action_model_manager">端侧模型与硬件状态</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="captures" path="captures/" />
+    <files-path name="reports" path="reports/" />
+    <files-path name="models_internal" path="models/" />
+    <external-files-path name="models_external" path="models/" />
+</paths>
