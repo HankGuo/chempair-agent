@@ -89,13 +89,13 @@
                 app:cornerRadius="10dp" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnP30Macro"
+                android:id="@+id/btnNativeMacro"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:minHeight="48dp"
-                android:text="P30原生微距/5x"
+                android:text="原生相机近距/特写"
                 android:textColor="@color/severity_warning"
                 app:cornerRadius="10dp"
                 app:strokeColor="@color/severity_warning" />

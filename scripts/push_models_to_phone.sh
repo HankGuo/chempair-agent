@@ -14,8 +14,8 @@ fi
 
 DEVICES=$(adb devices | awk 'NR>1 && $2=="device" {print $1}')
 if [ -z "$DEVICES" ]; then
-  echo "ERROR: 未检测到已开启 USB 调试的手机。"
-  echo "请在华为 P30 Pro 上：设置 -> 关于手机 -> 连续点击版本号开启开发者模式 -> 打开 USB 调试 -> 连接电脑并授权。"
+  echo "ERROR: 未检测到已开启 USB 调试的安卓手机。"
+  echo "请在手机（如 Nokia X6 或任意 6GB+ ARM64 安卓机）上：设置 -> 关于手机 -> 连续点击版本号开启开发者选项 -> 打开 USB 调试 -> 连接电脑并授权。"
   exit 2
 fi
 

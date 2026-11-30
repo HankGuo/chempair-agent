@@ -15,7 +15,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Manages offline MiniCPM-V 4.7 1B and MiniCPM-OCR 1.0 GGUF artifacts
- * and displays ARM64 Kirin 980 native acceleration diagnostics.
+ * and displays ARM64 CPU native acceleration diagnostics.
  */
 class ModelManagerActivity : AppCompatActivity() {
 

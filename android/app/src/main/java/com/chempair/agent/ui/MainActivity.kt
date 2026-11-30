@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Outdoor handheld entry dashboard for ChemPair Agent (standalone Huawei P30 Pro / Android).
+ * Outdoor handheld entry dashboard for ChemPair Agent (standalone ARM64 Android).
  */
 class MainActivity : AppCompatActivity() {
 

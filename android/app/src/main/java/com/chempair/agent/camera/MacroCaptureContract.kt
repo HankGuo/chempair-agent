@@ -11,14 +11,14 @@ import java.io.File
 
 /**
  * Invokes Android's system camera app (MediaStore.ACTION_IMAGE_CAPTURE).
- * Crucial on Huawei P30 Pro (EMUI/HarmonyOS Kirin 980): Huawei restricts third-party
- * Camera2 HAL access to the 2.5cm Super Macro & 5x Periscope lenses, whereas the system
- * camera exposes full Leitz/Huawei AI Macro & telephoto capabilities seamlessly.
+ * Allows operators on any Android handset (from baseline Nokia X6 to devices with
+ * dedicated macro / telephoto lenses) to capture crisp close-up bottle labels via
+ * the native OEM camera stack when third-party Camera2 HAL lens switching is restricted.
  */
 object MacroCaptureHelper {
     const val PROVIDER_AUTHORITY_SUFFIX = ".fileprovider"
 
-    fun createCaptureOutput(context: Context, prefix: String = "p30_macro"): Pair<File, Uri> {
+    fun createCaptureOutput(context: Context, prefix: String = "native_macro"): Pair<File, Uri> {
         val dir = File(context.cacheDir, "captures").apply { mkdirs() }
         val file = File(dir, "${prefix}_${System.currentTimeMillis()}.jpg")
         val uri = FileProvider.getUriForFile(

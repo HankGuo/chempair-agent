@@ -146,7 +146,7 @@ def main() -> None:
     img2 = CASES_DIR / "case2_blurry_frame.jpg"
     var2 = laplacian_variance(img2)
     assert var2 < 42.0, f"Case 2 blur gate failed! Expected <42.0, got {var2:.1f}"
-    results["case2_optical_blur_gate"] = {"blur_var": round(var2, 1), "blocked_before_vlm": True, "tool": "REQUEST_P30_NATIVE_MACRO"}
+    results["case2_optical_blur_gate"] = {"blur_var": round(var2, 1), "blocked_before_vlm": True, "tool": "REQUEST_NATIVE_MACRO"}
 
     # Case 3: Mixed Organic Waste Drum -> intra-drum HNO3 + Acetone explosion + >80% overfill
     img3 = CASES_DIR / "case3_mixed_waste_drum.jpg"

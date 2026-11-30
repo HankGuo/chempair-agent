@@ -107,14 +107,14 @@ class EndToEndInstrumentationTest {
         assertEquals(AgentPhase.REMEDIATION_REQUIRED, d1.phase)
         assertTrue(d1.findings.any { it.severity == Severity.FATAL })
 
-        // 2. CAS check-digit error -> fail closed to P30 macro tool
+        // 2. CAS check-digit error -> fail closed to native close-up / macro tool
         val d2 = svc.inspectVerifiedExtraction(
             rawJsonOutput = AgentInferenceService.OFFLINE_BENCHMARK_PRESETS[1].simulatedVlmJson,
             quality = sharp,
             note = "Step2 Bad CAS 7664-93-8",
         )
         assertEquals(AgentPhase.NEEDS_MACRO_RECAPTURE, d2.phase)
-        assertEquals(RecommendedTool.REQUEST_P30_NATIVE_MACRO, d2.tool)
+        assertEquals(RecommendedTool.REQUEST_NATIVE_MACRO, d2.tool)
 
         // 3. Remediated -> PASS_SEALABLE
         val d3 = svc.inspectVerifiedExtraction(
@@ -159,7 +159,7 @@ class EndToEndInstrumentationTest {
         val blurryBmp = testAssets.open("case2_blurry_frame.jpg").use { BitmapFactory.decodeStream(it) }
         val gatedDecision = svc.inspectBitmapWithRealVlm(blurryBmp, "BlurryPrecheck", sliceCap = 1)
         assertEquals(AgentPhase.NEEDS_MACRO_RECAPTURE, gatedDecision.phase)
-        assertEquals(RecommendedTool.REQUEST_P30_NATIVE_MACRO, gatedDecision.tool)
+        assertEquals(RecommendedTool.REQUEST_NATIVE_MACRO, gatedDecision.tool)
         assertEquals(0L, gatedDecision.inferenceMillis)
 
         // 2. Real MiniCPM-V 4.7 1B JNI overview pass on wide tray (`case1_bleach_acid_tray.jpg`, sliceCap=1)
@@ -182,7 +182,7 @@ class EndToEndInstrumentationTest {
             overviewDecision.findings.any { it.severity == Severity.FATAL },
         )
 
-        // 2b. Simulate user invoking P30 Macro on Bottle 2 (unclipped right bottle).
+        // 2b. Simulate user invoking close-up recapture on Bottle 2 (unclipped right bottle).
         // AgentInferenceService must merge the clarified Bottle 2 (7647-01-0 HCl) back into Bottle 1 (84 bleach)
         // from the wide overview session and trigger FATAL REMEDIATION_REQUIRED rather than falsely passing!
         if (overviewDecision.phase == AgentPhase.NEEDS_MACRO_RECAPTURE) {
@@ -264,7 +264,7 @@ class EndToEndInstrumentationTest {
             onView(withId(R.id.btnStartInspection)).perform(click())
         }
         ActivityScenario.launch(InspectionActivity::class.java).use {
-            onView(withId(R.id.btnP30Macro)).check(matches(isDisplayed()))
+            onView(withId(R.id.btnNativeMacro)).check(matches(isDisplayed()))
             onView(withId(R.id.btnRunOfflinePreset)).perform(click())
             onView(withText(containsString("场景A: 地下保洁库 84消毒液+洁厕灵(盐酸)"))).perform(click())
             val deadline = System.currentTimeMillis() + 5000L

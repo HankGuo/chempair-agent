@@ -71,7 +71,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:minHeight="56dp"
-            android:text="进入现场巡检与混放阻断 (CameraX + P30微距)"
+            android:text="进入现场巡检与混放阻断 (CameraX + 近距复拍)"
             android:textSize="15sp"
             android:textStyle="bold"
             app:cornerRadius="12dp" />
@@ -129,7 +129,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="4dp"
-                    android:text="1. 现场无统一条码且手写废液标签多变，需用 1B 多模态理解容器内容与液位/敞口状态，再由离线图引擎毫秒级计算 C(N,2) 混放红线；\n2. 拒绝盲猜：拉普拉斯清晰度门控 + CAS 数学校验位未通过时，自动调用 P30 Pro 2.5cm 超级微距复拍合并；\n3. 地下防爆库无公网信号且企业配方严禁传云，全链路纯本地闭环运行。"
+                    android:text="1. 现场无统一条码且手写废液标签多变，需用 1B 多模态理解容器内容与液位/敞口状态，再由离线图引擎毫秒级计算 C(N,2) 混放红线；\n2. 拒绝盲猜：拉普拉斯清晰度门控 + CAS 数学校验位未通过时，自动调用系统原生相机近距特写复拍合并；\n3. 地下防爆库无公网信号且企业配方严禁传云，全链路纯本地闭环运行。"
                     android:textColor="@color/text_secondary"
                     android:textSize="12.5sp" />
 

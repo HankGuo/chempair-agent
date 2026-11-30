@@ -22,7 +22,7 @@ import java.util.Locale
 
 /**
  * Generates an offline, court/EHS-auditable PDF safety compliance report & seal
- * using Android's native `PdfDocument` canvas (works completely offline on Kirin 980).
+ * using Android's native `PdfDocument` canvas (works completely offline on Android 9+).
  * Embeds device attestation, container CAS mathematical checksum status, GB 15603-2022
  * findings, optional thumbnails, and the verified SHA-256 chain.
  */

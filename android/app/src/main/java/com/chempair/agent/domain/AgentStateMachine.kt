@@ -6,7 +6,7 @@ import org.json.JSONObject
 /**
  * Core On-Device Agent Decision Engine for hazardous-chemical storage & SDS compliance.
  * Coordinates VLM structured scene extraction, fail-closed CAS checksum verification,
- * P30 Pro optical tool routing (native 2.5cm macro / 5x telephoto fallback),
+ * native camera close-up / macro optical tool routing,
  * deterministic graph conflict evaluation, and closed-loop remediation verification.
  */
 class AgentStateMachine(private val store: RuleStore) {
@@ -21,11 +21,11 @@ class AgentStateMachine(private val store: RuleStore) {
     ): AgentDecision {
         // Gate 1: Optical signal sanity BEFORE or ALONGSIDE VLM
         if (!skipQualityGate && quality != null && !quality.passed) {
-            val tool = if (quality.isBlurry) RecommendedTool.REQUEST_P30_NATIVE_MACRO else RecommendedTool.REQUEST_CLOSEUP_RESCAN
+            val tool = if (quality.isBlurry) RecommendedTool.REQUEST_NATIVE_MACRO else RecommendedTool.REQUEST_CLOSEUP_RESCAN
             val reason = buildString {
                 if (quality.isBlurry) append("画面对焦模糊 (清晰度=${"%.1f".format(quality.blurVariance)})；")
                 if (quality.isOverexposed) append("强光反光过曝 (${(quality.overexposedFraction * 100).toInt()}%)，请微侧角度或关闪光灯；")
-                if (quality.isTooDark) append("光线过暗，请开启 P30 Pro 补光灯；")
+                if (quality.isTooDark) append("光线过暗，请开启机身补光灯；")
                 append("为避免小字体误判，已拦截分析，请重新拍摄。")
             }
             return AgentDecision(
@@ -72,17 +72,17 @@ class AgentStateMachine(private val store: RuleStore) {
                     val badList = badCasContainers.joinToString("、") {
                         "#${it.index} 识别到疑似错误 CAS「${it.rawCasCandidate}」"
                     }
-                    append("CAS 数学校验位校验失败：$badList。1B 端侧模型可能将小数位看花，禁止瞎猜！请点击【微距特写补拍】用 P30 Pro 原生 2.5cm 超级微距贴近 3cm 单独拍清瓶签。")
+                    append("CAS 数学校验位校验失败：$badList。1B 端侧模型可能将小数位看花，禁止瞎猜！请点击【原生相机近距/特写】靠近对焦单独拍清瓶签（支持微距镜头的机型可自动切换微距）。")
                 }
                 if (unreadableContainers.isNotEmpty()) {
                     if (isNotEmpty()) append("\n")
                     val ur = unreadableContainers.joinToString("、") { "#${it.index}「${it.labelText}」" }
-                    append("检测到标签模糊/腐蚀反光：$ur。安全起见，请调用原生超级微距特写补拍确认实体身份。")
+                    append("检测到标签模糊/腐蚀反光：$ur。安全起见，请调用原生相机近距特写补拍确认实体身份。")
                 }
             }
             return AgentDecision(
                 phase = AgentPhase.NEEDS_MACRO_RECAPTURE,
-                tool = RecommendedTool.REQUEST_P30_NATIVE_MACRO,
+                tool = RecommendedTool.REQUEST_NATIVE_MACRO,
                 toolPromptZh = detail,
                 observations = resolvedContainers,
                 findings = compatibility.evaluate(resolvedContainers),
@@ -124,8 +124,8 @@ class AgentStateMachine(private val store: RuleStore) {
         if (resolvedContainers.isEmpty() || unresolvedContainers.size == resolvedContainers.size) {
             return AgentDecision(
                 phase = AgentPhase.NEEDS_MACRO_RECAPTURE,
-                tool = RecommendedTool.REQUEST_P30_NATIVE_MACRO,
-                toolPromptZh = "${mergeNotePrefix}未能从当前画面可靠识别到词典内已知化学品（识别候选数=${resolvedContainers.size}）。请拉近用微距或调整灯光拍清品名/CAS号。",
+                tool = RecommendedTool.REQUEST_NATIVE_MACRO,
+                toolPromptZh = "${mergeNotePrefix}未能从当前画面可靠识别到词典内已知化学品（识别候选数=${resolvedContainers.size}）。请拉近对焦特写或调整补光灯拍清品名/CAS号。",
                 observations = resolvedContainers,
                 findings = emptyList(),
                 qualityReport = quality,
@@ -139,8 +139,8 @@ class AgentStateMachine(private val store: RuleStore) {
             val names = unresolvedContainers.joinToString("、") { "#${it.index}「${it.labelText}」" }
             return AgentDecision(
                 phase = AgentPhase.NEEDS_MACRO_RECAPTURE,
-                tool = RecommendedTool.REQUEST_P30_NATIVE_MACRO,
-                toolPromptZh = "${mergeNotePrefix}容器 $names 尚未命中本地安全词库/SDS（疑因距离过远或未先扫描厂家 SDS）。请先微距补拍该瓶身或通过【扫SDS入库】导入该试剂说明书。",
+                tool = RecommendedTool.REQUEST_NATIVE_MACRO,
+                toolPromptZh = "${mergeNotePrefix}容器 $names 尚未命中本地安全词库/SDS（疑因距离过远或未先扫描厂家 SDS）。请先近距特写补拍该瓶身或通过【扫SDS入库】导入该试剂说明书。",
                 observations = resolvedContainers,
                 findings = emptyList(),
                 qualityReport = quality,

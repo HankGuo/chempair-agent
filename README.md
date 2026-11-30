@@ -93,7 +93,7 @@
 | 部署阶段 | 推荐硬件档位 | 预期收益（复用 100% 同一套 APK） |
 |---|---|---|
 | **Demo 验证 / 极低成本试点** | **Nokia X6（6 GB / 骁龙 636）** 等旧安卓机（二手约 200 元级） | 已真机验证 100% 跑通全链路、零 OOM、温升可控，验证技术可行性与下限门槛 |
-| **实验室 / 园区高频巡检** | 支持 `ARMv8.2+ dotprod/fp16` 与微距镜头的中高配安卓机（如麒麟 980 / 骁龙 8 系） | 利用 `dotprod` + `fp16` 矩阵加速与高主频大核大幅压缩单帧推理耗时，原生微距进一步提升小字 CAS 一次通过率 |
+| **实验室 / 园区高频巡检** | 支持 `ARMv8.2+ dotprod/fp16` 与微距镜头的中高配安卓机（如骁龙 8 系 / 天玑旗舰平台） | 利用 `dotprod` + `fp16` 矩阵加速与高主频大核大幅压缩单帧推理耗时，原生微距进一步提升小字 CAS 一次通过率 |
 | **化工企业规模商用** | 具备 Ex 防爆认证的 ARM64 工业 PDA / 三防终端（8 GB+ RAM） | 零代码重构直接部署，对接企业本地私有 SDS 知识库与 EHS 台账归档 |
 
 ---
@@ -110,7 +110,7 @@
 ### 2. 明确的能力边界（诚实披露）
 - **算力与耗时边界**：在缺失 `dotprod`/`fp16` 的旧代中端芯片（实测 Nokia X6 骁龙 636）上，单帧视觉推理需 `227.6s`、5 区块 SDS 全页 OCR 需 `957.2s`，仅适合低频核验/Demo 验证；高频现场快拍需部署在支持 `ARMv8.2+ dotprod/fp16` 的设备。
 - **内存与存储边界**：单活视觉模型常驻约 `~2.0 GB` RSS，**要求设备至少具备 `6 GB` RAM**（`3–4 GB` 机型极易被系统 `lmkd` 强杀）；同时存放双模型（`3.15 GB`）需手机保留至少 `4 GB` 可用存储空间。
-- **规则覆盖边界**：内置 SQLite 知识库当前预置 42 种高频危化品与 352 条别名；长尾/企业专有化学品依赖现场拍摄供应商纸质 SDS 通过 `MiniCPM-OCR 1.0` 动态入库扩展。
+- **规则与评测样本边界**：内置 SQLite 知识库当前预置 42 种高频危化品与 352 条别名，长尾/企业专有化学品依赖现场拍摄供应商纸质 SDS 通过 `MiniCPM-OCR 1.0` 动态入库扩展；仓库内置的 5 组自动化回归图（[`core/eval/generate_eval_images.py`](core/eval/generate_eval_images.py)）为保障跨机 CI 100% 确定性复现而生成的标准靶标图（含刻意高斯失焦帧与跨行 SDS 表格），全程均由真实 GGUF 权重推理（零 Mock），真实仓间曲面反光或腐蚀重污损瓶签在实操中会更高频触发光学/CAS 门控引导近距补拍。
 
 ### 3. 社区可直接复用的 4 个独立模块
 - **纯 CPU 通用 ARM64 MiniCPM JNI 桥接层**（[`android/app/src/main/cpp/`](android/app/src/main/cpp/) + [`NativeLlamaBridge.kt`](android/app/src/main/java/com/chempair/agent/ml/NativeLlamaBridge.kt)）：支持 V4.7 1B 与 OCR 1.0 单活热切换、内存 RSS 监控与显式 ChatML 推理。
@@ -163,3 +163,10 @@ cd android && ./gradlew assembleDebug && cd ..
 > 若电脑同时连接多台设备，可在命令前指定 `ANDROID_SERIAL=<设备序列号>`；若手机可用存储不足 `4 GB`，可仅保留 `minicpm-v-4_7-1b/` 主力视觉模型（`1.65 GB`）。
 
 拔掉数据线、打开手机**飞行模式**，即可直接携带前往仓库、实验室或户外开展纯离线合规巡检！
+
+---
+
+## 八、开源协议与上游致谢（License & Attribution）
+
+- 本仓库原创业务代码与规则图谱引擎基于 **[Apache License 2.0](LICENSE)** 开源发布。
+- 本项目端侧多模态 JNI 桥接与版面解析管线基于 **[OpenBMB/MiniCPM-V-Apps](https://github.com/OpenBMB/MiniCPM-V-Apps)**（`MIT License, Copyright (c) 2026 tc-mb`）及 **[tc-mb/llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni)**（`MIT License, Copyright (c) 2023-2026 The ggml authors`）二次开发与跨芯片适配，完整第三方版权声明详见 [`NOTICE`](NOTICE)。

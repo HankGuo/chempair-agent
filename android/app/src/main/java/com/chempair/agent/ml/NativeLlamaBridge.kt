@@ -9,7 +9,7 @@ import java.util.concurrent.Executors
 /**
  * Thread-safe singleton JNI bridge into `libchempair_native.so` (`llama.cpp-omni`).
  * Strictly enforces single-active-model lifecycle so switching between `MiniCPM-V 4.7 1B`
- * and `MiniCPM-OCR 1.0` stays inside Huawei P30 Pro's 6-8 GB physical RAM budget.
+ * and `MiniCPM-OCR 1.0` stays inside a 6 GB physical RAM budget (e.g. Nokia X6).
  */
 class NativeLlamaBridge private constructor(context: Context) {
 

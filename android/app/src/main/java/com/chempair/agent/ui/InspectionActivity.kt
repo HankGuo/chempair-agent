@@ -42,7 +42,7 @@ import java.io.File
  * Field hazardous-chemical compatibility & closed-loop remediation inspector.
  * Supports:
  * - CameraX handheld preview + torch toggle (low-light cabinets/basements)
- * - Huawei P30 Pro native system camera intent (unlocking 2.5cm Super Macro & 5x Zoom)
+ * - System native camera intent for close-up / optical macro recapture
  * - Gallery image evaluation & offline deterministic redline scenario walkthrough
  * - SHA-256 hash-chain logging + offline PDF seal generation
  */
@@ -60,21 +60,21 @@ class InspectionActivity : AppCompatActivity() {
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) startCameraPreview()
-        else binding.tvLiveProgress.text = "未授予相机权限：仍可通过【P30原生微距】、【导入实拍图】或【内置红线用例】工作。"
+        else binding.tvLiveProgress.text = "未授予相机权限：仍可通过【原生相机近距/特写】、【导入实拍图】或【内置红线用例】工作。"
     }
 
     private val nativeMacroLauncher = registerForActivityResult(NativeCameraCaptureContract()) { ok ->
         val file = pendingMacroFile
         if (!ok || file == null || !file.exists() || file.length() == 0L) {
-            binding.tvLiveProgress.text = "已取消原生微距拍摄。"
+            binding.tvLiveProgress.text = "已取消原生近距拍摄。"
             return@registerForActivityResult
         }
         val bmp = ImageQualityGate.decodeBoundedBitmap(file, maxDim = 1600)
         if (bmp == null) {
-            binding.tvLiveProgress.text = "解码微距照片失败，请重试。"
+            binding.tvLiveProgress.text = "解码近距照片失败，请重试。"
             return@registerForActivityResult
         }
-        analyzeCapturedBitmap(bmp, "P30 Pro 原生微距/长焦特写")
+        analyzeCapturedBitmap(bmp, "系统原生相机近距特写")
     }
 
     private val pickGalleryLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
@@ -115,7 +115,7 @@ class InspectionActivity : AppCompatActivity() {
             binding.btnToggleTorch.text = if (torchEnabled) "关灯" else "补光灯"
         }
         binding.btnCaptureCamera.setOnClickListener { captureFromCameraX() }
-        binding.btnP30Macro.setOnClickListener { launchNativeP30Macro() }
+        binding.btnNativeMacro.setOnClickListener { launchNativeMacro() }
         binding.btnPickGallery.setOnClickListener { pickGalleryLauncher.launch("image/*") }
         binding.btnRunOfflinePreset.setOnClickListener { showPresetSelectorDialog() }
         binding.btnGeneratePdf.setOnClickListener { exportOfflinePdf() }
@@ -155,7 +155,7 @@ class InspectionActivity : AppCompatActivity() {
     private fun captureFromCameraX() {
         val capture = imageCapture
         if (capture == null) {
-            launchNativeP30Macro()
+            launchNativeMacro()
             return
         }
         binding.tvLiveProgress.text = "正在捕获高精度帧..."
@@ -181,15 +181,15 @@ class InspectionActivity : AppCompatActivity() {
                 }
 
                 override fun onError(exception: ImageCaptureException) {
-                    binding.tvLiveProgress.text = "CameraX 拍照失败 (${exception.message})，改用原生微距相机..."
-                    launchNativeP30Macro()
+                    binding.tvLiveProgress.text = "CameraX 拍照失败 (${exception.message})，改用系统原生相机..."
+                    launchNativeMacro()
                 }
             },
         )
     }
 
-    private fun launchNativeP30Macro() {
-        val (file, uri) = MacroCaptureHelper.createCaptureOutput(this, "p30_macro")
+    private fun launchNativeMacro() {
+        val (file, uri) = MacroCaptureHelper.createCaptureOutput(this, "native_macro")
         pendingMacroFile = file
         runCatching {
             nativeMacroLauncher.launch(uri)
@@ -310,7 +310,7 @@ class InspectionActivity : AppCompatActivity() {
             val pdfFile = withContext(Dispatchers.IO) {
                 CompliancePdfExporter.export(
                     context = applicationContext,
-                    siteLabel = "P30 Pro 现场巡检区",
+                    siteLabel = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} 现场巡检区",
                     modelId = service.bridge.currentModelId() ?: "MiniCPM-V-4.7-1B / ChemPair-RuleGraph",
                     decisions = service.decisionHistory,
                     chain = service.evidenceChain,
@@ -332,7 +332,7 @@ class InspectionActivity : AppCompatActivity() {
 
     private fun setControlsEnabled(enabled: Boolean) {
         binding.btnCaptureCamera.isEnabled = enabled
-        binding.btnP30Macro.isEnabled = enabled
+        binding.btnNativeMacro.isEnabled = enabled
         binding.btnPickGallery.isEnabled = enabled
         binding.btnRunOfflinePreset.isEnabled = enabled
     }

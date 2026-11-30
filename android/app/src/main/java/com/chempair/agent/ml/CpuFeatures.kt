@@ -4,8 +4,8 @@ import android.util.Log
 import java.io.File
 
 /**
- * Probes `/proc/cpuinfo` flags so Kirin 980 (Huawei P30 Pro, Cortex-A76/A55, dotprod/fp16,
- * no i8mm/bf16) safely uses baseline arm64-v8a libraries without SIGILL.
+ * Probes `/proc/cpuinfo` flags so baseline ARMv8.0-A / ARMv8.2-A devices (e.g. Nokia X6
+ * Snapdragon 636 without dotprod/fp16/i8mm) safely load baseline arm64-v8a libraries without SIGILL.
  */
 object CpuFeatures {
     private const val TAG = "CpuFeatures"

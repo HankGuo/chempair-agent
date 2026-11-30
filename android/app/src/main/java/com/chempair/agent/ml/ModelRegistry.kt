@@ -74,7 +74,7 @@ data class ResolvedModelPaths(
 
 /**
  * Registry & ModelScope/HuggingFace racing downloader for on-device MiniCPM weights.
- * Supports unrooted P30 Pro `adb push` into `/sdcard/Android/data/com.chempair.agent/files/models/<id>/`
+ * Supports unrooted Android `adb push` into `/sdcard/Android/data/com.chempair.agent/files/models/<id>/`
  * as well as internal `filesDir/models/<id>/`.
  */
 object ModelRegistry {
@@ -83,7 +83,7 @@ object ModelRegistry {
         id = "minicpm-v-4_7-1b",
         role = ModelRole.SCENE_INSPECTOR_VLM,
         displayName = "MiniCPM-V 4.7 1B (Q4_K_M)",
-        descriptionZh = "主力现场视觉巡检模型：1B 轻量级多模态 (~1.6 GB)，专为华为 P30 Pro 6-8GB 内存及 Kirin 980 纯端侧推理优化",
+        descriptionZh = "主力现场视觉巡检模型：1B 轻量级多模态 (~1.6 GB)，专为 Nokia X6 等 6GB+ 内存 ARM64 安卓机纯端侧推理优化",
         minicpmvVersion = 471,
         recommendedNCtx = 2048,
         ggufFileName = "MiniCPM-V-4_7-1B-Q4_K_M.gguf",

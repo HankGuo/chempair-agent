@@ -89,14 +89,14 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
-    // CameraX for standalone offline handheld capture on Android (Huawei P30 Pro friendly)
+    // CameraX for standalone offline handheld capture on Android 8.0+
     val cameraxVersion = "1.3.4"
     implementation("androidx.camera:camera-core:$cameraxVersion")
     implementation("androidx.camera:camera-camera2:$cameraxVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
     implementation("androidx.camera:camera-view:$cameraxVersion")
 
-    // PP-DocLayoutV3 layout detection runtime for MiniCPM-OCR 1.0 (CPU safe on Kirin 980)
+    // PP-DocLayoutV3 layout detection runtime for MiniCPM-OCR 1.0 (CPU XNNPACK safe on ARM64)
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
 
     // JVM Unit & Real SQLite DB Integration Tests

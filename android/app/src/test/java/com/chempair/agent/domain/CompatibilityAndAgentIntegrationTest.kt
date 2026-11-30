@@ -70,7 +70,7 @@ class CompatibilityAndAgentIntegrationTest {
     }
 
     @Test
-    fun `test fails closed and requests P30 Pro native macro when CAS checksum fails`() {
+    fun `test fails closed and requests native macro recapture when CAS checksum fails`() {
         val rawVlmJson = """
             {"containers": [
               {"name": "硫酸（模糊小瓶）", "cas": "7664-93-8"},
@@ -81,7 +81,7 @@ class CompatibilityAndAgentIntegrationTest {
         val decision = machine.processInspectionFrame(quality, rawVlmJson)
 
         assertEquals(AgentPhase.NEEDS_MACRO_RECAPTURE, decision.phase)
-        assertEquals(RecommendedTool.REQUEST_P30_NATIVE_MACRO, decision.tool)
+        assertEquals(RecommendedTool.REQUEST_NATIVE_MACRO, decision.tool)
         assertTrue(decision.toolPromptZh.contains("7664-93-8"))
         assertFalse(decision.canSealReport)
     }
@@ -92,7 +92,7 @@ class CompatibilityAndAgentIntegrationTest {
         val decision = machine.processInspectionFrame(quality, """{"containers":[{"name":"乙醇","cas":"64-17-5"}]}""")
 
         assertEquals(AgentPhase.NEEDS_MACRO_RECAPTURE, decision.phase)
-        assertEquals(RecommendedTool.REQUEST_P30_NATIVE_MACRO, decision.tool)
+        assertEquals(RecommendedTool.REQUEST_NATIVE_MACRO, decision.tool)
         assertTrue(decision.toolPromptZh.contains("模糊"))
     }
 
@@ -185,12 +185,12 @@ class CompatibilityAndAgentIntegrationTest {
         assertEquals(AgentPhase.NEEDS_MACRO_RECAPTURE, overview.phase)
         assertFalse(overview.canSealReport)
 
-        // Step 2: User uses P30 Native Macro zoomed into Bottle 2 only (different raw zone label, valid CAS 7647-01-0 + generic ACID component)
+        // Step 2: User uses close-up recapture zoomed into Bottle 2 only (different raw zone label, valid CAS 7647-01-0 + generic ACID component)
         val macroMerged = machine.processInspectionFrame(
             q,
             """
             {
-              "zone": "P30MacroBottle2",
+              "zone": "NativeMacroBottle2",
               "containers": [
                 {"name": "强力洁厕灵", "components": ["有效成分：盐酸 (HCl 10%)", "CAS: 7647-01-0", "ACID"], "label_unreadable": true}
               ]

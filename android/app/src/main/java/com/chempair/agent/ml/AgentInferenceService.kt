@@ -172,7 +172,7 @@ class AgentInferenceService(private val context: Context) {
             "未检测到 MiniCPM-OCR 1.0 模型与 PP-DocLayoutV3 ONNX 文件，请先在【模型管理】准备。"
         }
 
-        // Release VLM memory before loading OCR model on 6-8GB P30 Pro.
+        // Release VLM memory before loading OCR model on 6GB+ Android devices.
         // LayoutDetector already crops into tight semantic regions, so sliceCap=1 avoids redundant 3x slicing per crop.
         bridge.unloadCurrentModel()
         onStatus("加载 PP-DocLayoutV3 版面分析 + MiniCPM-OCR 1.0...")
@@ -280,7 +280,7 @@ class AgentInferenceService(private val context: Context) {
             ),
             BenchmarkPreset(
                 id = "cas_checksum_macro_gate",
-                titleZh = "场景B: 1B端侧模型看错浓硫酸CAS尾号 -> 触发P30微距工具",
+                titleZh = "场景B: 1B端侧模型看错浓硫酸CAS尾号 -> 触发近距特写复拍",
                 subtitleZh = "故意把 7664-93-9 误读为 7664-93-8，验证CAS数学门控Fail-Closed不瞎猜",
                 simulatedVlmJson = """
                     {"zone":"腐蚀品实验台","containers":[

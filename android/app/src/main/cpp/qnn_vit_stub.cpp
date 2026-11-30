@@ -1,4 +1,4 @@
-// Pure CPU fallback stub for non-Snapdragon devices (e.g., Huawei P30 Pro Kirin 980).
+// Pure CPU fallback stub when Qualcomm QNN DSP libraries are omitted (universal ARM64 CPU build).
 // Keeps OCR 1.0 vision path cleanly compiled without proprietary Qualcomm QAIRT headers.
 
 #include "qnn_vit.h"

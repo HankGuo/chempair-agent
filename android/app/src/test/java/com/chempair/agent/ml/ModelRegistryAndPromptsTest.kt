@@ -15,7 +15,7 @@ import java.sql.DriverManager
 class ModelRegistryAndPromptsTest {
 
     @Test
-    fun `modelspecs align with Kirin 980 v471 non-npu contract`() {
+    fun `modelspecs align with universal arm64 cpu v471 contract`() {
         assertEquals(471, ModelRegistry.SCENE_V47_1B.minicpmvVersion)
         assertEquals(471, ModelRegistry.OCR_1_0.minicpmvVersion)
         assertNotNull(ModelRegistry.OCR_1_0.layoutFileName)
