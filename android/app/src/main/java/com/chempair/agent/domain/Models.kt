@@ -97,6 +97,7 @@ data class ConflictFinding(
     val reactionOrHazard: String,
     val regulation: String,
     val involvedContainers: List<Int>,
+    val emergencyGuide: String = "",
 )
 
 data class AgentDecision(

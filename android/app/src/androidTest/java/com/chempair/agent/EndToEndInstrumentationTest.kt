@@ -26,6 +26,7 @@ import com.chempair.agent.domain.Severity
 import com.chempair.agent.ml.AgentInferenceService
 import com.chempair.agent.ml.ModelRegistry
 import com.chempair.agent.ml.NativeLlamaBridge
+import com.chempair.agent.report.ComplianceCsvExporter
 import com.chempair.agent.report.CompliancePdfExporter
 import com.chempair.agent.ui.InspectionActivity
 import com.chempair.agent.ui.MainActivity
@@ -140,6 +141,20 @@ class EndToEndInstrumentationTest {
         val header = ByteArray(5)
         FileInputStream(pdfFile).use { it.read(header) }
         assertEquals("%PDF-", String(header))
+
+        val csvFile = ComplianceCsvExporter.export(
+            context = ctx,
+            siteLabel = "E2E 验证库房",
+            modelId = "MiniCPM-V-4.7-1B",
+            decisions = svc.decisionHistory,
+            chain = svc.evidenceChain,
+        )
+        assertTrue(csvFile.exists() && csvFile.length() > 250)
+        val bom = ByteArray(3)
+        FileInputStream(csvFile).use { it.read(bom) }
+        assertEquals(0xEF.toByte(), bom[0])
+        assertEquals(0xBB.toByte(), bom[1])
+        assertEquals(0xBF.toByte(), bom[2])
     }
 
     @Test

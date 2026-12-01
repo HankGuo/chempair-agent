@@ -32,6 +32,7 @@ import com.chempair.agent.domain.AgentPhase
 import com.chempair.agent.domain.EvidenceChain
 import com.chempair.agent.domain.ImageQualityReport
 import com.chempair.agent.ml.AgentInferenceService
+import com.chempair.agent.report.ComplianceCsvExporter
 import com.chempair.agent.report.CompliancePdfExporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -119,6 +120,7 @@ class InspectionActivity : AppCompatActivity() {
         binding.btnPickGallery.setOnClickListener { pickGalleryLauncher.launch("image/*") }
         binding.btnRunOfflinePreset.setOnClickListener { showPresetSelectorDialog() }
         binding.btnGeneratePdf.setOnClickListener { exportOfflinePdf() }
+        binding.btnExportCsv.setOnClickListener { exportOfflineCsvLedger() }
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
             startCameraPreview()
@@ -292,6 +294,9 @@ class InspectionActivity : AppCompatActivity() {
                     appendLine("  [${f.severity.labelZh} | ${f.action}] ${f.title}")
                     appendLine("    风险: ${f.reactionOrHazard}")
                     appendLine("    依据: ${f.regulation}")
+                    if (f.emergencyGuide.isNotBlank()) {
+                        appendLine("    应急: ${f.emergencyGuide}")
+                    }
                 }
             }
         }
@@ -326,6 +331,35 @@ class InspectionActivity : AppCompatActivity() {
             runCatching { startActivity(viewIntent) }
                 .onFailure {
                     Toast.makeText(this@InspectionActivity, "PDF 已保存至 ${pdfFile.name}", Toast.LENGTH_LONG).show()
+                }
+        }
+    }
+
+    private fun exportOfflineCsvLedger() {
+        if (service.decisionHistory.isEmpty()) {
+            Toast.makeText(this, "请先至少完成一帧巡检或运行内置基准场景", Toast.LENGTH_SHORT).show()
+            return
+        }
+        lifecycleScope.launch {
+            val csvFile = withContext(Dispatchers.IO) {
+                ComplianceCsvExporter.export(
+                    context = applicationContext,
+                    siteLabel = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} 现场巡检区",
+                    modelId = service.bridge.currentModelId() ?: "MiniCPM-V-4.7-1B / ChemPair-RuleGraph",
+                    decisions = service.decisionHistory,
+                    chain = service.evidenceChain,
+                )
+            }
+            binding.tvLiveProgress.text = "EHS 台账 CSV 已导出: ${csvFile.absolutePath}"
+            val uri = MacroCaptureHelper.uriForFile(this@InspectionActivity, csvFile)
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/csv"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            runCatching { startActivity(Intent.createChooser(shareIntent, "导出 EHS 危化巡检台账 CSV")) }
+                .onFailure {
+                    Toast.makeText(this@InspectionActivity, "CSV 已保存至 ${csvFile.name}", Toast.LENGTH_LONG).show()
                 }
         }
     }

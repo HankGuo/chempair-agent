@@ -30,9 +30,12 @@ if [ ! -f "$APK_PATH" ]; then
   exit 1
 fi
 
-echo "==> 安装 ChemPair Agent APK..."
-adb "${DEVICE_ARGS[@]}" install -r "$APK_PATH"
-adb "${DEVICE_ARGS[@]}" shell pm grant "$PKG" android.permission.CAMERA || true
+echo "==> 安装 ChemPair Agent APK (若华为鸿蒙弹出安全确认，请在手机屏幕点击「继续安装」)..."
+adb "${DEVICE_ARGS[@]}" install -r "$APK_PATH" || {
+  echo "WARN: adb install 被系统安装器拦截，已同步将 APK 备份至手机 /sdcard/Download/ChemPair-Agent-arm64-debug.apk，可在手机「文件管理 -> Download」直接点击安装。"
+  adb "${DEVICE_ARGS[@]}" push "$APK_PATH" /sdcard/Download/ChemPair-Agent-arm64-debug.apk
+}
+adb "${DEVICE_ARGS[@]}" shell pm grant "$PKG" android.permission.CAMERA 2>/dev/null || true
 
 push_if_needed() {
   local src="$1"
@@ -63,7 +66,7 @@ push_if_needed "$CACHE_DIR/minicpm-ocr-1.0/MiniCPM-OCR-1_0-Q4_K_M.gguf" "$DEVICE
 push_if_needed "$CACHE_DIR/minicpm-ocr-1.0/MiniCPM-OCR-1_0-mmproj-F16-4x.gguf" "$DEVICE_MODEL_ROOT/minicpm-ocr-1.0/MiniCPM-OCR-1_0-mmproj-F16-4x.gguf"
 push_if_needed "$CACHE_DIR/minicpm-ocr-1.0/PPDocLayoutV3_fix4.onnx" "$DEVICE_MODEL_ROOT/minicpm-ocr-1.0/PPDocLayoutV3_fix4.onnx"
 
-echo "==> 推送 5 张离线路测验证样例图至手机相册 /sdcard/Pictures/ChemPairEval/..."
+echo "==> 推送 7 张离线路测验证样例图（含锂电六氟磷酸锂+盐酸、半导体电子级HF SDS）至手机相册 /sdcard/Pictures/ChemPairEval/..."
 for img in "$ROOT_DIR/core/eval/cases/"*.jpg; do
   [ -f "$img" ] || continue
   adb "${DEVICE_ARGS[@]}" push "$img" "/sdcard/Pictures/ChemPairEval/$(basename "$img")" >/dev/null

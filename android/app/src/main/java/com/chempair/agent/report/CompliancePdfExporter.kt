@@ -201,6 +201,17 @@ object CompliancePdfExporter {
                         bodyPaint,
                         ::ensureSpace,
                     )
+                    if (f.emergencyGuide.isNotBlank()) {
+                        y = drawWrappedText(
+                            canvas,
+                            "应急处置: ${f.emergencyGuide}",
+                            MARGIN + 10f,
+                            y,
+                            PAGE_W - 2 * MARGIN - 10f,
+                            bodyPaint,
+                            ::ensureSpace,
+                        )
+                    }
                     y += 4f
                 }
             }

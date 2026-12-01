@@ -5,8 +5,8 @@
 **纯端侧 · 零联网 · 危化品混放阻断与 SDS 第10部分离线编译 Agent**
 
 [![Model](https://img.shields.io/badge/OpenBMB-MiniCPM--V%204.7%201B%20%2B%20OCR%201.0-3b82f6?style=for-the-badge)](https://github.com/OpenBMB/MiniCPM-V-Apps)
-[![Platform](https://img.shields.io/badge/Android%20ARM64-Zero%20Cloud%20Offline-06b6d4?style=for-the-badge)](#三端侧神经-符号技术架构与全链路)
-[![Verified](https://img.shields.io/badge/Real%20Device-Nokia%20X6%20(Snapdragon%20636%20·%206GB)-22c55e?style=for-the-badge)](#四真实物理机工况实测nokia-x6-与商用化演进路径)
+[![Platform](https://img.shields.io/badge/Android%20ARM64-3--Tier%20SIMD%20(baseline%2Fv82%2Fv86)-06b6d4?style=for-the-badge)](#三端侧神经-符号技术架构与全链路)
+[![Verified](https://img.shields.io/badge/Dual%20Real%20Devices-Nokia%20X6%20%2B%20Huawei%20P30%20Pro-22c55e?style=for-the-badge)](#四双真机梯度实测nokia-x6--华为-p30-pro与商用化路径)
 [![License](https://img.shields.io/badge/License-Apache%202.0-slate?style=for-the-badge)](LICENSE)
 
 > **演示视频（1080p60 Motion Graphics 产品介绍片）**：[docs/demo/chempair_mg_demo.mp4](docs/demo/chempair_mg_demo.mp4)（以微距旗舰机演示商用高频巡检形态，下限全链路真机实测则在更低配的 Nokia X6 6 GB 真机完成） ｜ **直接下载 APK & 演示片**：[GitHub Releases v1.0.0](https://github.com/HankGuo/chempair-agent/releases/tag/v1.0.0)
@@ -46,8 +46,11 @@
 2. **`MiniCPM-OCR 1.0 + PP-DocLayoutV3`（无后端离线 SDS 第10部分编译器）**
    - 工业现场新进特种化学品往往不在标准内置库中，供应商随货附带纸质 MSDS/SDS。
    - 借助 **`PP-DocLayoutV3` ONNX 版面分割（`XNNPACK` + `DirectFloatBuffer`）+ `MiniCPM-OCR 1.0` 的 `<otsl>` 表格解析能力**，离线提取第 2/7/10 部分禁配物并实时写入手机本地 SQLite（`sds_documents` 表），拍完说明书即可立刻按新配方执行禁忌拦截。
-3. **`OpenBMB/MiniCPM-V-Apps` + `tc-mb/llama.cpp-omni`（跨芯片纯 CPU 兼容加固）**
-   - 移除强依赖特定厂商 DSP 的 QNN 路径（[`qnn_vit_stub.cpp`](android/app/src/main/cpp/qnn_vit_stub.cpp)），采用 `-DGGML_NATIVE=OFF` 通用 `arm64-v8a` 基线编译，实测在缺乏 `dotprod` 与 `fp16` 的旧代 ARMv8.0-A 骁龙 636 上零 `SIGILL` 崩溃；同时执行**单活模型严格内存互斥切换**（加载 OCR 前强制 `unload()` V4.7 上下文），保障 6 GB 消费级安卓手机稳定不 OOM。
+3. **`OpenBMB/MiniCPM-V-Apps` + `tc-mb/llama.cpp-omni`（三档动态 ARM64 SIMD 加速分发 + 纯 CPU 加固）**
+   - 移除强依赖特定厂商私有 DSP 的 QNN 路径（[`qnn_vit_stub.cpp`](android/app/src/main/cpp/qnn_vit_stub.cpp)），构建 **`baseline`（ARMv8.0-A）+ `v82`（`armv8.2-a+dotprod+fp16` + KleidiAI `neon_dotprod`）+ `v86`（`armv8.6-a+i8mm+bf16`）** 三档动态共享库：在缺失 `dotprod` 的 2018 年骁龙 636（Nokia X6）上安全回退 `baseline` 零 `SIGILL`；在 **华为 P30 Pro（麒麟 980 / 鸿蒙 4.0）** 上自动预加载 `libggml-cpu-v82.so`，实测 `MiniCPM-V 4.7 1B` 预填充吞吐从 `39.59 tok/s` 跃升至 **`103.51 tok/s`（提速 `2.61×`）**、解码达 **`26.91 tok/s`**！
+4. **面向工业 EHS 落地的「一分钟涉氟/剧毒急救处置卡」与「Excel CSV 隐患台账导出」**
+   - 图谱扩充至 **56 种高频高危化学品、455 条中英文俗名别名与 22 组致命专项反应**（新增新能源锂电电解液 `LiPF6` 遇酸释放剧毒 `HF`、半导体湿法 `HF + TMAH` 透皮双杀、食人鱼洗液密闭爆沸、生物实验室 `NaN3` 叠氮化钠遇酸产高爆 `HN3` 等核心场景）；
+   - 检出隐患即同步输出离线 **一分钟现场应急处置指引**（[`EmergencyDisposalProtocols.kt`](android/app/src/main/java/com/chempair/agent/domain/EmergencyDisposalProtocols.kt)，如涉氟强制提示 `2.5% 葡萄糖酸钙凝胶`、遇湿易燃强制禁水扑救），并支持一键导出 **UTF-8 BOM Excel CSV 隐患台账**（[`ComplianceCsvExporter.kt`](android/app/src/main/java/com/chempair/agent/report/ComplianceCsvExporter.kt)）与防篡改 SHA-256 PDF 封条。
 
 ---
 
@@ -72,19 +75,18 @@
 
 ---
 
-## 四、真实物理机工况实测（Nokia X6）与商用化演进路径
+## 四、双真机梯度实测（Nokia X6 + 华为 P30 Pro）与商用化路径
 
-本项目选择了一部闲置的 2018 年中端安卓机 **HMD Global Nokia X6（`TA-1099` 国行 6 GB 版，高通骁龙 636 / Android 9）** 作为**下限压测基线**进行完整真机实测。低配老机能够稳定跑通全链路，直接证明了工程方案的底层可行性与极宽的硬件适配下限：
+本项目同时在两代真实闲置安卓物理机上完成跨代验证——以 **2018 年入门机 Nokia X6（骁龙 636 · 6 GB）** 验证最低运行下限，以 **2019 年退役旗舰 华为 P30 Pro（`VOG-AL00` · 麒麟 980 · 8 GB · HarmonyOS 4.0）** 验证 `ARMv8.2-A v82` 硬件加速与微距光学巡检的实用生产力：
 
-### 1. Nokia X6 真机实测硬指标（零 Mock）
+### 1. 双物理真机实测硬指标（零 Mock）
 
-| 实测项 | Nokia X6（`TA-1099`）真机实测数据 | 工程解读 |
-|---|---|---|
-| **硬件底噪** | `sdm660` 平台 8 核（4×1.61 GHz + 4×1.80 GHz），`MemTotal = 5.87 GB`，Android 9 (API 28) | 实测 `/proc/cpuinfo`：`dotprod=false, fp16=false`，无 NPU |
-| **原生库与冷加载** | `libchempair_native.so` (`baseline`) 零 `SIGILL` 加载；V4.7 1B 加载 `5.42s`（`rss=1897 MB`）；OCR 1.0 加载 `3.30s`（`rss=1601 MB`） | 通用 ARMv8-A 编译路径兼容性可靠 |
-| **视觉巡检（`MiniCPM-V 4.7 1B`）** | 峰值 **`1982 MB` RSS**，可用内存保持 `~4.0 GB`；实测检出 84 消毒液 + 盐酸混放并触发 **`REMEDIATION_REQUIRED`**；单帧全图耗时 **`227.6s`** | 6 GB 内存余量充裕、零 OOM；耗时受限于缺失 `dotprod`/`fp16` |
-| **SDS 编译（`PP-DocLayoutV3` + `OCR 1.0`）** | 版面分割 `~10.6s`，5 个区块全页编译 **`957.2s`**，准确提取 `cas=7681-52-9` 及 6 项第 10 部分禁配物；峰值进程内存 `~2.68 GB` | 连续 16 分钟满载零崩溃、零热降频强杀 |
-| **温升与稳定性** | 电池温度 `29.0°C → 31.0°C`（视觉）→ `34.0°C`（16 分钟持续 OCR）；7/7 真机插桩测试全部通过 | 散热与内存控制高度稳健，适合作为 Demo 验证机与低频离线核验机 |
+| 实测维度 | 下限压测机：Nokia X6 (`TA-1099`) | 主力巡检机：华为 P30 Pro (`VOG-AL00`) | 工程意义 |
+|---|---|---|---|
+| **SoC 与系统环境** | 骁龙 636 (`sdm660`), 6 GB RAM, Android 9 | **麒麟 980 (`kirin980`, 4×A76 + 4×A55), 8 GB RAM, HarmonyOS 4.0 (API 29)** | 覆盖纯 Android 与鸿蒙 APK 兼容环境及跨代异构芯片 |
+| **CPU 指令与命中后端** | `dotprod=false, fp16=false` → **`baseline`** | `asimddp=true, fphp=true, i8mm=false` → **自动命中新增 `v82` 加速库** | 修复上游仅含 `baseline/v86` 导致麒麟 980 等 ARMv8.2 芯片降速的缺口 |
+| **`MiniCPM-V 4.7 1B` 算力实测** | 全图端到端 `227.6s`，峰值 `1982 MB` RSS | 实测 `v82` 预填充 **`103.51 ± 0.42 tok/s`**（较 `baseline` `39.59 tok/s` **提速 `2.61×`**），文本解码 **`26.91 ± 0.83 tok/s`**（提速 `1.27×`） | 4 线程精准跑满 4 颗 Cortex-A76 大中核，预填充吞吐翻倍以上 |
+| **光学与存储余量** | 普通双摄，可用闪存紧张时单驻 V4.7 | 230 GB 闪存（余 `146 GB`）轻松双模型常驻；系统原生相机直调 **2.5cm 超级微距 / 5x 长焦** 拍清毫米级腐蚀 CAS | 同一套 APK 自适应高低配光学与存储条件 |
 
 > **存储空间提示**：两套模型合计约 `3.15 GB`（`MiniCPM-V 4.7 1B` 约 `1.65 GB` + `MiniCPM-OCR 1.0` 约 `1.50 GB`）。若旧机剩余存储紧张（如实测机 `/data` 仅余 `3.3 GB`），建议日常常驻主力 `MiniCPM-V 4.7 1B`（保留 `1.6 GB` 以上系统余量），或在释放 ≥4 GB 空间后双模型共存。
 
@@ -110,7 +112,7 @@
 ### 2. 明确的能力边界（诚实披露）
 - **算力与耗时边界**：在缺失 `dotprod`/`fp16` 的旧代中端芯片（实测 Nokia X6 骁龙 636）上，单帧视觉推理需 `227.6s`、5 区块 SDS 全页 OCR 需 `957.2s`，仅适合低频核验/Demo 验证；高频现场快拍需部署在支持 `ARMv8.2+ dotprod/fp16` 的设备。
 - **内存与存储边界**：单活视觉模型常驻约 `~2.0 GB` RSS，**要求设备至少具备 `6 GB` RAM**（`3–4 GB` 机型极易被系统 `lmkd` 强杀）；同时存放双模型（`3.15 GB`）需手机保留至少 `4 GB` 可用存储空间。
-- **规则与评测样本边界**：内置 SQLite 知识库当前预置 42 种高频危化品与 352 条别名，长尾/企业专有化学品依赖现场拍摄供应商纸质 SDS 通过 `MiniCPM-OCR 1.0` 动态入库扩展；仓库内置的 5 组自动化回归图（[`core/eval/generate_eval_images.py`](core/eval/generate_eval_images.py)）为保障跨机 CI 100% 确定性复现而生成的标准靶标图（含刻意高斯失焦帧与跨行 SDS 表格），全程均由真实 GGUF 权重推理（零 Mock），真实仓间曲面反光或腐蚀重污损瓶签在实操中会更高频触发光学/CAS 门控引导近距补拍。
+- **规则与评测样本边界**：内置 SQLite 知识库已扩展至 **56 种高频危化品、455 条中英文俗名别名与 22 组高危反应对**，长尾专有化学品依赖现场拍摄供应商纸质 SDS 通过 `MiniCPM-OCR 1.0` 动态入库；仓库内置的 7 组自动化回归图（[`core/eval/generate_eval_images.py`](core/eval/generate_eval_images.py)，涵盖 84+洁厕灵、高斯失焦拦截、危废桶混装超限、次氯酸钠 SDS、整改复核、新能源锂电 `LiPF6+盐酸` 释 `HF`、半导体电子级 `HF` SDS 第10部分）为保障跨机 CI 100% 确定性复现而生成的标准靶标图，全程均由真实 GGUF 权重推理（零 Mock，`7/7` 场景全通过），真实仓间曲面反光或重腐蚀瓶签在实操中会更高频触发光学/CAS 门控引导近距/微距补拍。
 
 ### 3. 社区可直接复用的 4 个独立模块
 - **纯 CPU 通用 ARM64 MiniCPM JNI 桥接层**（[`android/app/src/main/cpp/`](android/app/src/main/cpp/) + [`NativeLlamaBridge.kt`](android/app/src/main/java/com/chempair/agent/ml/NativeLlamaBridge.kt)）：支持 V4.7 1B 与 OCR 1.0 单活热切换、内存 RSS 监控与显式 ChatML 推理。
@@ -133,9 +135,9 @@
 3. **Android JVM 单元测试 & 真 SQLite 集成测试**（`./gradlew testDebugUnitTest`）
    - `CasValidatorAndEvidenceTest` (4)、`CompatibilityAndAgentIntegrationTest` (7，含广角+微距跨帧合并防漏检集成测试)、`ImageQualityGateTest` (4)、`ModelRegistryAndPromptsTest` (2) —— **`17 tests PASSED, 0 failures, 0 skipped`**。
 4. **主机真实 `MiniCPM-V 4.7 1B` & `MiniCPM-OCR 1.0` GGUF 端到端评估**（[`core/eval/test_llama_host_eval.py`](core/eval/test_llama_host_eval.py)）
-   - 基于 `/opt/homebrew/bin/llama-mtmd-cli` 加载真实权重跨 5 大业务场景推理并裁决 —— **`5/5 Scenarios PASSED`**。
+   - 基于 `/opt/homebrew/bin/llama-mtmd-cli` 加载真实权重跨 7 大工业与实验室场景（含锂电 `LiPF6+HCl` 释 `HF` 与半导体 `HF` SDS 第10部分编译）推理并裁决 —— **`7/7 Scenarios PASSED`**。
 5. **Python 规则库编译与 CAS / GHS 单元测试**（[`core/eval/test_rules_unit.py`](core/eval/test_rules_unit.py)）
-   - `chempair_rules.db`（`151,552` bytes）：覆盖 **42** 种典型高危化学品、**352** 条去重别名、**24** 条类别禁忌、**14** 条反应组专项规则、**304** 条 PubChem GHS Rev.11 危害语句 —— **`4 tests OK`**。
+   - `chempair_rules.db`（`167,936` bytes）：覆盖 **56** 种典型高危化学品、**455** 条去重别名、**24** 条类别禁忌、**22** 条反应组专项规则、**304** 条 PubChem GHS Rev.11 危害语句 —— **`4 tests OK`**。
 
 ---
 

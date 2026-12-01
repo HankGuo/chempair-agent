@@ -104,6 +104,7 @@ class CompatibilityEngine(private val store: RuleStore) {
                         reactionOrHazard = "容器缺乏气相膨胀缓冲空间，热胀冷缩或微反应产气极易冲盖/爆桶",
                         regulation = "《实验室安全管理规范》废液桶装量不得超过总容量 80%",
                         involvedContainers = listOf(c.index),
+                        emergencyGuide = EmergencyDisposalProtocols.forSingleContainer("OVERFILL"),
                     )
                 )
             }
@@ -117,6 +118,7 @@ class CompatibilityEngine(private val store: RuleStore) {
                         reactionOrHazard = "易挥发有毒或易燃蒸气逸散，增加混放气相反应与燃爆风险",
                         regulation = "GB 15603-2022 储存容器密闭要求",
                         involvedContainers = listOf(c.index),
+                        emergencyGuide = EmergencyDisposalProtocols.forSingleContainer("CAP_OPEN"),
                     )
                 )
             }
@@ -130,6 +132,7 @@ class CompatibilityEngine(private val store: RuleStore) {
                         reactionOrHazard = "盲存试剂易误取混用，违反“一书一签”法定要求",
                         regulation = "《危险化学品安全法》及《危险化学品安全管理条例》化学品安全标签规范",
                         involvedContainers = listOf(c.index),
+                        emergencyGuide = EmergencyDisposalProtocols.forSingleContainer("MISSING_LABEL"),
                     )
                 )
             }
@@ -144,6 +147,7 @@ class CompatibilityEngine(private val store: RuleStore) {
                             reactionOrHazard = "必须执行“专用保险柜、双人收发、双人双锁”保管，不得与常规试剂混置",
                             regulation = "《危险化学品安全法》第四十一条剧毒与重大危险源专管规定",
                             involvedContainers = listOf(c.index),
+                            emergencyGuide = EmergencyDisposalProtocols.forSingleContainer("DOUBLE_LOCK"),
                         )
                     )
                 } else if (chem.controlFlag.contains("EXPLOSIVE_PRECURSOR")) {
@@ -156,6 +160,7 @@ class CompatibilityEngine(private val store: RuleStore) {
                             reactionOrHazard = "须确保双锁柜专管及单瓶流向台账可追溯（保存不少于 3 年）",
                             regulation = "《危险化学品安全法》易制爆化学品流向与专柜管理规定",
                             involvedContainers = listOf(c.index),
+                            emergencyGuide = EmergencyDisposalProtocols.forSingleContainer("PRECURSOR"),
                         )
                     )
                 }
@@ -217,6 +222,7 @@ class CompatibilityEngine(private val store: RuleStore) {
                 reactionOrHazard = rule.explanation,
                 regulation = rule.regulation,
                 involvedContainers = involved,
+                emergencyGuide = EmergencyDisposalProtocols.forPair(first, second, "${rule.reactionProduct} ${rule.explanation}"),
             )
         }
 
@@ -242,6 +248,7 @@ class CompatibilityEngine(private val store: RuleStore) {
                 reactionOrHazard = gc.hazard,
                 regulation = gc.regulation,
                 involvedContainers = involved,
+                emergencyGuide = EmergencyDisposalProtocols.forPair(first, second, gc.hazard),
             )
         }
     }
@@ -278,6 +285,7 @@ class CompatibilityEngine(private val store: RuleStore) {
             reactionOrHazard = "现场导入的供应商安全技术说明书(SDS) 第 10 节明确禁止二者混存/接触",
             regulation = "《危险化学品安全管理条例》“一书一签”及现场已编译 SDS 合规库",
             involvedContainers = involved,
+            emergencyGuide = EmergencyDisposalProtocols.forPair(a, b, hitKw),
         )
     }
 }

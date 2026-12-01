@@ -49,6 +49,18 @@ class ModelRegistryAndPromptsTest {
             assertEquals(AgentPhase.NEEDS_MACRO_RECAPTURE, decisions["cas_checksum_macro_gate"]?.phase)
             assertEquals(AgentPhase.REMEDIATION_REQUIRED, decisions["mixed_waste_drum_overload"]?.phase)
             assertEquals(AgentPhase.PASS_SEALABLE, decisions["remediated_pass_seal"]?.phase)
+            assertEquals(AgentPhase.REMEDIATION_REQUIRED, decisions["lithium_electrolyte_acid_hf"]?.phase)
+            assertTrue(
+                decisions["lithium_electrolyte_acid_hf"]!!.findings.any {
+                    it.emergencyGuide.contains("葡萄糖酸钙")
+                }
+            )
+            assertEquals(AgentPhase.REMEDIATION_REQUIRED, decisions["semicon_piranha_tmah"]?.phase)
+            assertTrue(
+                decisions["semicon_piranha_tmah"]!!.findings.any {
+                    it.emergencyGuide.contains("葡萄糖酸钙") || it.emergencyGuide.contains("敌腐特灵")
+                }
+            )
             assertFalse(decisions["bleach_acid_fatal"]!!.canSealReport)
             assertTrue(decisions["remediated_pass_seal"]!!.canSealReport)
         } finally {

@@ -316,6 +316,28 @@ class AgentInferenceService(private val context: Context) {
                     ]}
                 """.trimIndent(),
             ),
+            BenchmarkPreset(
+                id = "lithium_electrolyte_acid_hf",
+                titleZh = "场景E: 新能源锂电车间 六氟磷酸锂电解液+盐酸混存",
+                subtitleZh = "演示 LiPF6 遇酸/水瞬时释放剧毒 HF 毒雾阻断 + 2.5%葡萄糖酸钙涉氟急救卡",
+                simulatedVlmJson = """
+                    {"zone":"锂电中试注液间暂存盘","containers":[
+                      {"name":"六氟磷酸锂电解液","cas":"21324-40-3","cap_open":false},
+                      {"name":"稀盐酸清洗液","cas":"7647-01-0","cap_open":false}
+                    ]}
+                """.trimIndent(),
+            ),
+            BenchmarkPreset(
+                id = "semicon_piranha_tmah",
+                titleZh = "场景F: 半导体湿法台 氢氟酸(HF)+光刻显影液(TMAH)混放",
+                subtitleZh = "演示 SEMI S2 洁净室湿法腐蚀/神经毒素双杀阻断 + 敌腐特灵/葡萄糖酸钙双急救指引",
+                simulatedVlmJson = """
+                    {"zone":"洁净室湿法刻蚀槽托盘2","containers":[
+                      {"name":"氢氟酸蚀刻液 (HF 49%)","cas":"7664-39-3","cap_open":false},
+                      {"name":"TMAH 2.38% 光刻显影液","cas":"75-59-2","cap_open":false}
+                    ]}
+                """.trimIndent(),
+            ),
         )
     }
 }

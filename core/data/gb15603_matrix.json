@@ -421,6 +421,78 @@
       "reaction_product": "碱性微量杂质下生成二氯乙炔等热冲击产物",
       "explanation": "实验废液规范中：含氯有机废液(氯仿)与强酮类(丙酮)+碱性环境极易剧烈放热，必须分桶收存（含卤素废液桶 vs 非卤素有机废液桶）。",
       "regulation": "高校《实验室危险废物分类收集相容表》"
+    },
+    {
+      "cas_a": "7664-93-9",
+      "cas_b": "7722-84-1",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "食人鱼洗液 (Piranha Solution, H₂SO₅) —— 密闭产氧爆沸与遇有机物瞬间爆炸",
+      "explanation": "半导体/纳米实验室高频重特大事故源！浓硫酸与30%双氧水混合生成极强氧化性的过一硫酸(食人鱼洗液)，自身持续放热分解产气，严禁同盘混放或装入拧紧盖子的废液桶（必爆桶），严禁接触丙酮/异丙醇等任何有机溶剂！",
+      "regulation": "半导体湿法清洗及高校化学安全红线（食人鱼洗液禁密闭、禁混有机废液）"
+    },
+    {
+      "cas_a": "21324-40-3",
+      "cas_b": "7647-01-0",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "HF 剧毒氟化氢气体 + POF₃ 有毒氟氧化物烟雾",
+      "explanation": "新能源锂电池电解液(含六氟磷酸锂 LiPF₆)接触盐酸或含水酸液瞬间剧烈水解释放高浓度剧毒氟化氢(HF)气体，吸入致急性肺水肿、透皮致骨坏死与心脏骤停。",
+      "regulation": "锂电研发中试车间危化品配存红线 & GB 15603-2022 §6.5"
+    },
+    {
+      "cas_a": "21324-40-3",
+      "cas_b": "7664-93-9",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "HF 剧毒无色氟化氢毒雾剧烈释放",
+      "explanation": "六氟磷酸锂接触硫酸发生强酸置换与水解反应，瞬间产生大量气态氟化氢(HF)，具有极高致死性与隐蔽延迟灼伤风险。",
+      "regulation": "新能源电池材料实验室危废分类强制隔离规范"
+    },
+    {
+      "cas_a": "26628-22-8",
+      "cas_b": "7647-01-0",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "HN₃ 叠氮化氢 —— 极剧毒且受震即爆的挥发性气体",
+      "explanation": "生物/化学实验室致命禁忌！叠氮化钠(NaN₃)遇盐酸或任何酸性废液立即生成沸点仅37℃的叠氮化氢(HN₃)，毒性堪比氰化氢且气相富集即可发生剧烈爆炸。",
+      "regulation": "GB 15603-2022 §6.6 剧毒品专管及含叠氮废液禁酸铁律"
+    },
+    {
+      "cas_a": "26628-22-8",
+      "cas_b": "7664-93-9",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "HN₃ 剧毒爆炸性叠氮化氢气体",
+      "explanation": "叠氮化钠与硫酸接触瞬时释放剧毒高爆性叠氮化氢气体，严禁同柜存放或排入酸性洗涤废液。",
+      "regulation": "GB 15603-2022 §6.6"
+    },
+    {
+      "cas_a": "7646-69-7",
+      "cas_b": "68-12-2",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "失控自加速放热分解爆炸（NaH + DMF 经典中试爆炸体系）",
+      "explanation": "医药CRO与有机合成中试著名失控反应！氢化钠(NaH)在二甲基甲酰胺(DMF)中即使在近室温(26–50℃)亦会发生剧烈自加速放热分解并冲罐爆炸。",
+      "regulation": "医药化工反应风险评估 (Process Safety) 特级禁配警示"
+    },
+    {
+      "cas_a": "7601-90-3",
+      "cas_b": "67-68-5",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "接触瞬时剧烈爆炸",
+      "explanation": "高氯酸(HClO₄)与二甲基亚砜(DMSO)一经混合即发生猛烈凝聚相爆炸，曾引发多起实验室粉碎性爆炸事故。",
+      "regulation": "《化学品相容性安全手册》特级爆炸禁配对"
+    },
+    {
+      "cas_a": "7664-39-3",
+      "cas_b": "75-59-2",
+      "severity": "FATAL",
+      "action": "PROHIBITED",
+      "reaction_product": "剧烈酸碱沸腾飞溅 + HF 氟离子与 TMAH 神经毒素双重透皮致死",
+      "explanation": "半导体洁净室湿法台面头号双杀组合！氢氟酸(HF)与光刻显影液(TMAH)同槽/同托盘混放泄漏将引发沸腾飞溅，二者均具极强透皮致死毒性。",
+      "regulation": "SEMI S2 半导体湿法化学品分类隔离强制规范"
     }
   ],
   "container_visual_rules": [

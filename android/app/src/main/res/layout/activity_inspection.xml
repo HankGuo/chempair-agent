@@ -214,14 +214,36 @@
             android:textColor="@color/text_secondary"
             android:textSize="11.5sp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGeneratePdf"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:layout_marginBottom="20dp"
-            android:minHeight="50dp"
-            android:text="签发防篡改 SHA-256 合规 PDF 封条"
-            app:cornerRadius="12dp" />
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGeneratePdf"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1.35"
+                android:minHeight="50dp"
+                android:text="签发 SHA-256 PDF 封条"
+                android:textSize="13sp"
+                app:cornerRadius="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExportCsv"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="50dp"
+                android:text="导出 EHS 台账 CSV"
+                android:textColor="@color/accent_cyan"
+                android:textSize="13sp"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/accent_cyan" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

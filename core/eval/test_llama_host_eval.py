@@ -183,6 +183,28 @@ def main() -> None:
     assert cas_list5 == ["67-64-1"], f"Case 5 expected single 67-64-1, got {parsed5} -> {cas_list5}"
     results["case5_remediated_pass"] = {"latency_s": round(dt5, 2), "cas": cas_list5, "verdict": "PASS_SEALABLE"}
 
+    # Case 6: New-Energy Lithium Battery Electrolyte (LiPF6) + HCl -> FATAL HF toxic gas
+    img6 = CASES_DIR / "case6_lithium_lipf6_acid_tray.jpg"
+    out6, dt6 = run_mtmd(V47_MODEL, V47_MMPROJ, img6, SCENE_PROMPT, max_tokens=700)
+    parsed6 = extract_json(out6)
+    cas_list6 = [resolve_chemical(conn, c.get("cas"), c.get("name", "")) for c in parsed6["containers"]]
+    assert "21324-40-3" in cas_list6 and "7647-01-0" in cas_list6, f"Case 6 missed LiPF6/HCl: {parsed6} -> {cas_list6}"
+    pair6 = conn.execute(
+        "SELECT severity, reaction_product FROM specific_pair_rules WHERE cas_a = ? AND cas_b = ?",
+        tuple(sorted(["21324-40-3", "7647-01-0"])),
+    ).fetchone()
+    assert pair6 and pair6[0] == "FATAL" and "HF" in pair6[1]
+    results["case6_lithium_lipf6_hf"] = {"latency_s": round(dt6, 2), "cas": cas_list6, "verdict": pair6[0], "hazard": pair6[1]}
+
+    # Case 7: Semiconductor Electronic-Grade HF SDS Section 10 via MiniCPM-OCR 1.0
+    img7 = CASES_DIR / "case7_semicon_hf_sds_section10.jpg"
+    out7, dt7 = run_mtmd(OCR_MODEL, OCR_MMPROJ, img7, "Text Recognition:", max_tokens=512)
+    cleaned7 = re.sub(r"<think>[\s\S]*?</think>", "", out7).strip()
+    assert "7664-39-3" in cleaned7 and ("TMAH" in cleaned7 or "氢氧化钠" in cleaned7 or "强碱" in cleaned7), (
+        f"Case 7 OCR missed HF CAS/TMAH:\n{cleaned7}"
+    )
+    results["case7_semicon_hf_ocr"] = {"latency_s": round(dt7, 2), "cas_detected": "7664-39-3", "tmah_alkali_incompat_detected": True}
+
     conn.close()
     print(json.dumps(results, ensure_ascii=False, indent=2))
 

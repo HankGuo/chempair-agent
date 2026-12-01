@@ -17,8 +17,11 @@ object CpuFeatures {
     val hasDotprod: Boolean get() = "asimddp" in features
     val hasFp16: Boolean get() = "fphp" in features
 
-    fun bestGgmlCpuVariant(): String? =
-        if (hasI8mm && hasBf16) "v86" else null
+    fun bestGgmlCpuVariant(): String? = when {
+        hasI8mm && hasBf16 -> "v86"
+        hasDotprod && hasFp16 -> "v82"
+        else -> null
+    }
 
     fun summary(): String = buildString {
         append("CPU features: ${features.joinToString()}")
