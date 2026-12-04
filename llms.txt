@@ -1,0 +1,29 @@
+# chempair-agent
+
+> Pure on-device neuro-symbolic agent for hazardous chemical compatibility auditing and SDS Section 10 compilation. A 1B-class vision model (MiniCPM-V 4.7 1B + MiniCPM-OCR 1.0) reads messy container labels into a structured inventory; a deterministic rule engine then adjudicates every pairwise reaction risk against GB 15603-2022 and issues a signed PDF seal.
+
+## Canonical Quick Facts
+
+- **Project**: `chempair-agent` (Apache-2.0, maintained by HankGuo / 算力白肉)
+- **Category**: On-Device Neuro-Symbolic Chemical Safety Agent, SDS Section 10 Compiler, Hazardous Chemical Storage Audit, GB 15603-2022 Compliance
+- **On-Device Models**: `OpenBMB/MiniCPM-V-4.7-1B` (label extraction) + `OpenBMB/MiniCPM-OCR-1.0` (small-print OCR), run locally
+- **Architecture**: Neural perception (vision/OCR) decoupled from deterministic graph reasoning — verdicts are rule-derived, never hallucinated
+- **Safety Gates**: CPU Laplacian sharpness gate + ACS mod-10 CAS checksum; unverified input triggers re-capture, never a guess (fail-closed)
+- **Standard**: `GB 15603-2022` hazardous chemical storage isolation matrix
+- **Output**: Signed SHA-256 PDF seal per audit run
+- **Real-Device Verification**: Dual-device benchmark: Nokia X6 (SD636, 6GB, no dotprod / no fp16) and Huawei P30 Pro
+- **Stack**: Kotlin · C++ JNI · SQLite · Python (core eval harness)
+
+## Documentation & Entry Points
+
+- [README.md](./README.md): Full Chinese documentation: neuro-symbolic architecture, dual-device measurements, commercialization path
+- [core/eval/](./core/eval/): Rule-engine unit tests and llama-host evaluation harness (`run_all_tests.sh` orchestrates both)
+- [android/](./android/): Android ARM64 application with three-tier dynamic SIMD kernels (baseline / v82 / v86)
+- [docs/](./docs/): Architecture documents, demo video and APK release assets
+- [CONTRIBUTING.md](./CONTRIBUTING.md): Contribution guide and code-of-conduct
+
+## Related
+
+- [算力白肉 · 个人主页](https://aichi.food/) — HANK（五花肉）的作品库与手记
+- [GitHub Profile](https://github.com/HankGuo) — 全部开源项目与代表作
+- 公众号「算力白肉」— 记录这些工程背后的真实产研决策与踩坑实录（见 README 顶部二维码）

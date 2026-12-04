@@ -13,6 +13,29 @@
 
 </div>
 
+
+### English Summary
+
+**ChemPair Agent** is a **pure on-device neuro-symbolic agent for hazardous chemical compatibility auditing
+and SDS Section 10 compilation**. A 1B-class vision model (`MiniCPM-V 4.7 1B` + `MiniCPM-OCR 1.0`) reads
+messy container labels into a structured inventory; a **deterministic rule engine** then adjudicates every
+pairwise reaction risk against `GB 15603-2022` and issues a signed PDF seal.
+
+- **Neuro-symbolic by design** — neural perception, deterministic graph reasoning (no hallucinated verdicts)
+- **Optical gating + CAS checksum** — blurry or misread labels trigger a re-capture instead of a wrong answer
+- **Fail-closed boundary** — unverified input blocks the release, it never guesses
+- **Zero network** — designed for explosive-proof rooms and patent-sensitive formulas that must not leave the site
+- **Real-device verified** — dual-device benchmark on Nokia X6 (SD636) and Huawei P30 Pro
+- **Stack** — Kotlin · C++ JNI · SQLite · MiniCPM-V · MiniCPM-OCR
+
+> Keywords: `chemical compatibility check` · `SDS Section 10 compiler` · `hazardous chemical storage audit` · `GB 15603-2022`
+> `neuro-symbolic AI` · `on-device OCR agent` · `laboratory safety automation` · `offline chemical reaction risk`
+
+<p align="center">
+  <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="150"/>
+  <br/>
+  <sub>📮 <b>公众号「算力白肉」</b> —— 记录这些工程背后的真实产研决策与踩坑实录 · 微信扫一扫关注</sub>
+</p>
 ---
 
 ## 一、场景价值与商业背景：面向危化品存储安全的一线端侧合规模组
