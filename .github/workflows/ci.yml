@@ -27,6 +27,13 @@ jobs:
       - name: Unit tests
         run: python3 -m unittest core/eval/test_rules_unit.py -v
 
+      - name: Knowledge database integrity tests
+        # Structural checks on the generated DB: every conflict rule points
+        # at a real hazard group and cites a regulation, every chemical is
+        # reachable through its aliases, every cited H-code exists in the
+        # GHS catalogue, and a rebuild from the same sources is identical.
+        run: python3 -m unittest core/eval/test_knowledge_integrity.py -v
+
   android:
     # JVM unit tests for the on-device app: optical quality gate, CAS validator,
     # evidence ledger and the compatibility agent integration.
