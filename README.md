@@ -31,11 +31,6 @@ pairwise reaction risk against `GB 15603-2022` and issues a signed PDF seal.
 > Keywords: `chemical compatibility check` · `SDS Section 10 compiler` · `hazardous chemical storage audit` · `GB 15603-2022`
 > `neuro-symbolic AI` · `on-device OCR agent` · `laboratory safety automation` · `offline chemical reaction risk`
 
-<p align="center">
-  <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="150"/>
-  <br/>
-  <sub>📮 <b>公众号「算力白肉」</b> —— 记录这些工程背后的真实产研决策与踩坑实录 · 微信扫一扫关注</sub>
-</p>
 ---
 
 ## 一、场景价值与商业背景：面向危化品存储安全的一线端侧合规模组
@@ -195,3 +190,14 @@ cd android && ./gradlew assembleDebug && cd ..
 
 - 本仓库原创业务代码与规则图谱引擎基于 **[Apache License 2.0](LICENSE)** 开源发布。
 - 本项目端侧多模态 JNI 桥接与版面解析管线基于 **[OpenBMB/MiniCPM-V-Apps](https://github.com/OpenBMB/MiniCPM-V-Apps)**（`MIT License, Copyright (c) 2026 tc-mb`）及 **[tc-mb/llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni)**（`MIT License, Copyright (c) 2023-2026 The ggml authors`）二次开发与跨芯片适配，完整第三方版权声明详见 [`NOTICE`](NOTICE)。
+
+<details>
+<summary><sub>微信公众号 · 扫码关注「算力白肉」</sub></summary>
+
+<p align="center">
+  <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="150"/>
+  <br/>
+  <sub>真实产研实录 · 不写 AI 味文章 —— 这些工程背后的取舍、踩坑与实测数据</sub>
+</p>
+
+</details>
