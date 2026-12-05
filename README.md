@@ -29,7 +29,9 @@ pairwise reaction risk against `GB 15603-2022` and issues a signed PDF seal.
 - **Stack** — Kotlin · C++ JNI · SQLite · MiniCPM-V · MiniCPM-OCR
 
 > Keywords: `chemical compatibility check` · `SDS Section 10 compiler` · `hazardous chemical storage audit` · `GB 15603-2022`
-> `neuro-symbolic AI` · `on-device OCR agent` · `laboratory safety automation` · `offline chemical reaction risk`
+> `neuro-symbolic AI` · `on-device OCR agent` · `laboratory safety automation` · `offline chemical reaction risk` ·
+> `MiniCPM-V 4.7 1B` · `MiniCPM-OCR 1.0` · `OpenBMB MiniCPM` · `on-device MiniCPM-V` ·
+> `chemical OCR` · `GB 15603 isolation matrix` · `OpenBMB`
 
 ---
 
