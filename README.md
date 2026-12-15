@@ -140,6 +140,26 @@ pairwise reaction risk against `GB 15603-2022` and issues a signed PDF seal.
 - **可扩展危化品相容性知识库编译工具链**（[`core/data/build_knowledge_db.py`](core/data/build_knowledge_db.py)）：修改 JSON 即可一键校验 CAS 合法性并生成 Android 端离线 `SQLite` 资产库。
 - **防篡改 SHA-256 证据链与原生离线 PDF 封条引擎**（[`EvidenceChain.kt`](android/app/src/main/java/com/chempair/agent/domain/EvidenceChain.kt) + [`CompliancePdfExporter.kt`](android/app/src/main/java/com/chempair/agent/report/CompliancePdfExporter.kt)）：零第三方付费 PDF SDK 依赖，直接复用 Android 原生 `PdfDocument`。
 
+### 4. CSV 台账导出说明（源代码版）
+
+- 保留原 15 列和 UTF-8 BOM；导入方需接受新的风险状态 `NEEDS_REVIEW`（待复核）。
+  需要补拍、未完成、无观察项或缺少对应证据的记录，即使没有列出发现项，也不能当作 `SAFE`。
+  已有告警仍保留原级别。未携带图像摘要的内置演示记录不能作为通过凭据。
+- “巡检时间”取该条决策写入证据链的时间（按设备本地时区显示），不再填导出时间。
+  此时间不是相机快门时间。记录无法逐条对应或链校验失败时，时间留空，校验列标记 `BROKEN`。
+- `VALID` 只表示本地哈希链及有限的决策元数据一致；不表示原图、来源、整份 CSV 或现场状态经过独立认证。
+  现有元数据没有明确的演示来源标识，不能据此推断记录一定来自实拍。请保留人工复核。
+
+导出回归测试仅使用虚构记录，不依赖相机、模型或实地数据。在已配置好的 Android 项目中运行：
+
+```bash
+cd android
+./gradlew :app:testDebugUnitTest --tests 'com.chempair.agent.report.ComplianceCsvExporterTest'
+# 以下测试需连接项目支持的 Android 设备
+./gradlew :app:connectedDebugAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.class=com.chempair.agent.report.ComplianceCsvExportInstrumentedTest
+```
+
 ---
 
 ## 六、全链路真实测试与验证结果（Zero Mock）
