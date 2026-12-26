@@ -199,3 +199,11 @@ cd android && ./gradlew assembleDebug && cd ..
 <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="120"/>
 
 </details>
+
+
+---
+
+## Author & Links
+
+- **HANK**（五花肉 / 算力白肉）· Chengdu AI & FDE practitioner · [aichi.food](https://aichi.food/)
+- **RAYDA-TECH · 睿达技术 · 成都** · [rayda-tech.com](https://rayda-tech.com/)
